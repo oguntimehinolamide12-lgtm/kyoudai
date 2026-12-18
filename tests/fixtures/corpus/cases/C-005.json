@@ -1,0 +1,30 @@
+{
+ "case_id": "C-005",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_db1049f93ffew0OzMVF3y5F0VE",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "A bag contains 4 red balls and 3 blue balls. Two balls are drawn at random without replacement. What is the probability ",
+ "prompt": "A bag contains 4 red balls and 3 blue balls. Two balls are drawn at random without replacement. What is the probability that both balls are red? Reply with only the simplified fraction.",
+ "history": [
+  {
+   "role": "user",
+   "content": "A bag contains 4 red balls and 3 blue balls. Two balls are drawn at random without replacement. What is the probability that both balls are red? Reply with only the simplified fraction."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "opencode",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "write"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

@@ -1,0 +1,42 @@
+{
+ "case_id": "C-003",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dafaae11cffeugiXuNYQAxXiiM",
+  "redactions": {
+   "secrets": 0,
+   "paths": 4
+  }
+ },
+ "title": "You are a subagent spawned by another session.\nAUTONOMOUS BUILD TRACK — QA drills. You own ONLY: `$HOME/Documents/Defaul",
+ "prompt": "You are a subagent spawned by another session.\nAUTONOMOUS BUILD TRACK — QA drills. You own ONLY: `$HOME/Documents/Default Project/kyoudai/tests/test_gateway_drills.py` (new file) and `$HOME/Documents/Default Project/kyoudai/scripts/drill_kill9.sh` + `drill_failover.sh` (new files). Do not edit harnessd/, tests/test_core.py, ui/, corpus/. Use tools to write and RUN them.\n\nContext: harness skeleton exists and core tests pass (7/7): ledger hash-chain+verify, CAS, prompt protocol (chat-only Tagflow workaround), tools jail+bwrap bash, kernel FakePilot loop with shadow workspace + DiffGate apply. Kernel TagflowPilot catches GatewayError from primary then tries fallback model — both via same base_url, so \"provider death\" drill = point gateway at dead port and assert task pauses/fails cleanly with ledger events (not hang, not crash). Prompt protocol repairs ≤2 then fails task.\n\nDeliverables:\n1. tests/test_gateway_drills.py (unittest, stdlib only — no pytest installed): (a) malformed model outputs: prose reply, fenced-but-invalid JSON, unknown tool, missing args — each must raise ProtocolError with expected code via extract_action; (b) TagflowPilot with a stub gateway object (duck-typed .chat returning canned malformed text then valid) asserting kernel-level repair path via PilotContext loop or direct pilot.turn raises ProtocolError on malformed; (c) Dispatcher bash timeout: command `sleep 5` with timeout_s=1 returns TIMEOUT (bwrap may be slow — keep one case); (d) Dispatcher bash writes outside sandbox via `cd /tmp && touch x` style escape attempt must not create file outside shadow (assert); (e) gateway breaker: stub gateway raising GatewayError twice then succeeding via fallback model path in TagflowPilot (inject stub objects, assert fallback model name used).\n2. scripts/drill_kill9.sh: starts harnessd (python3 -m harnessd --port 17841 --state-dir <tmp>), creates fake-pilot task via curl, waits for awaiting_gate, kill -9 server, restarts on same state dir, asserts GET task still exists with status awaiting_gate and GET /api/ledger/verify ok; prints PASS/FAIL lines; cleans up server. Must be runnable from kyoudai/ dir.\n3. scripts/drill_failover.sh: starts harnessd with config pointing base_url to dead port (generate temp config copy), creates tagflow task, asserts task reaches paused/failed (not hung >30s) and ledger contains provider error evidence (grep via /api/ledger). Prints PASS/FAIL.\n4. Run everything: `python3 -m unittest tests.test_gateway_drills -v` (or discover) + both drills. Fix bugs ONLY in your owned files; if harnessd bugs block you, report exact traceback instead of editing harnessd.\nReport back: test counts, drill outcomes verbatim, blockers.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are a subagent spawned by another session.\nAUTONOMOUS BUILD TRACK — QA drills. You own ONLY: `$HOME/Documents/Default Project/kyoudai/tests/test_gateway_drills.py` (new file) and `$HOME/Documents/Default Project/kyoudai/scripts/drill_kill9.sh` + `drill_failover.sh` (new files). Do not edit harnessd/, tests/test_core.py, ui/, corpus/. Use tools to write and RUN them.\n\nContext: harness skeleton exists and core tests pass (7/7): ledger hash-chain+verify, CAS, prompt protocol (chat-only Tagflow workaround), tools jail+bwrap bash, kernel FakePilot loop with shadow workspace + DiffGate apply. Kernel TagflowPilot catches GatewayError from primary then tries fallback model — both via same base_url, so \"provider death\" drill = point gateway at dead port and assert task pauses/fails cleanly with ledger events (not hang, not crash). Prompt protocol repairs ≤2 then fails task.\n\nDeliverables:\n1. tests/test_gateway_drills.py (unittest, stdlib only — no pytest installed): (a) malformed model outputs: prose reply, fenced-but-invalid JSON, unknown tool, missing args — each must raise ProtocolError with expected code via extract_action; (b) TagflowPilot with a stub gateway object (duck-typed .chat returning canned malformed text then valid) asserting kernel-level repair path via PilotContext loop or direct pilot.turn raises ProtocolError on malformed; (c) Dispatcher bash timeout: command `sleep 5` with timeout_s=1 returns TIMEOUT (bwrap may be slow — keep one case); (d) Dispatcher bash writes outside sandbox via `cd /tmp && touch x` style escape attempt must not create file outside shadow (assert); (e) gateway breaker: stub gateway raising GatewayError twice then succeeding via fallback model path in TagflowPilot (inject stub objects, assert fallback model name used).\n2. scripts/drill_kill9.sh: starts harnessd (python3 -m harnessd --port 17841 --state-dir <tmp>), creates fake-pilot task via curl, waits for awaiting_gate, kill -9 server, restarts on same state dir, asserts"
+  }
+ ],
+ "workspace": {
+  "directory_hint": "Default Project",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

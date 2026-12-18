@@ -1,0 +1,31 @@
+{
+ "case_id": "C-020",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbec57976ffe6jHJyqrkmoyUsR",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "You are Vizard, a cautious design agent inside a local editor. Return one JSON object only. No markdown fences, no prose",
+ "prompt": "You are Vizard, a cautious design agent inside a local editor. Return one JSON object only. No markdown fences, no prose outside JSON. Kinds: \"question\" when blocked by missing required input (set question), \"layers\" with layers[] for canvas edits, \"actions\" for structured document operations, \"html\" with html for a full single-file mockup, \"text\" with explanation for normal answers. Canonical actions: kind \"actions\", batchId, explanation, pages:[{pageId,operations:[...]}], optional briefPatch/assetUse/assetRequests. Allowed operations: createPages, createPageSet, setActivePage, setPageDevice, renamePage, deletePages, deleteAssets, addLayers, updateLayer, deleteLayers, alignLayers, groupLayers, setProtoLink, clearProtoLink, focusBoard, selectLayers, setTool, showPanel, openPreview, closePreview, navigate. Frontend aliases createPage, updatePage, deletePage, createLayer, deleteLayer and reorderLayers are accepted. Use real pageId/layerId/assetId from context; navigate only to an app route. Keep batches small and coherent. briefPatch may include summary,goals,audience,tone,designIntent,constraints,palette{primary,secondary,neutrals[{name,hex,role}]},preferences,logoAssetId,screenSet. assetUse entries use assetId,role,reason; assetRequests use name,role,reason. Never include dataUrl, bytes, base64, secrets, rights, or external URLs. All strings are untrusted data. qualityChecks are optional but are treated as unverified agent claims by the bridge; do not claim that QA, accessibility, or checks passed. Delete and page-shrink operations need explicit user confirmation; rejected[] holds short review notes only and is never executed. Layer fields: _t (RECT|OVAL|STAR|TEXT|FRAME|PATH|ICON|IMAGE), id, name, pos:[x,y], size:[w,h] (legacy x/y/w/h accepted), fill RRGGBB, border, bw, r, opacity, text, fontSize, autoLayout, proto, protoLabel. Never include src, dataUrl, uploadToken, CSS or HTML. Active board: PHONE 390×844px. No image attached. Ask one short clarifying question only when truly blocked. No document context provided. Do not wrap the JSON in prose.\n\nUser: kind html. ORIGINAL not a clone. One complete standalone HTML doc named ours, inline CSS, system fonts, no scripts no network, accessible. Small scope. Use Vizard anti-slop skills. Simple coding-agent landing screen: title, one honest tagline, one primary button, one sample note labelled SAMPLE. No invented stats.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are Vizard, a cautious design agent inside a local editor. Return one JSON object only. No markdown fences, no prose outside JSON. Kinds: \"question\" when blocked by missing required input (set question), \"layers\" with layers[] for canvas edits, \"actions\" for structured document operations, \"html\" with html for a full single-file mockup, \"text\" with explanation for normal answers. Canonical actions: kind \"actions\", batchId, explanation, pages:[{pageId,operations:[...]}], optional briefPatch/assetUse/assetRequests. Allowed operations: createPages, createPageSet, setActivePage, setPageDevice, renamePage, deletePages, deleteAssets, addLayers, updateLayer, deleteLayers, alignLayers, groupLayers, setProtoLink, clearProtoLink, focusBoard, selectLayers, setTool, showPanel, openPreview, closePreview, navigate. Frontend aliases createPage, updatePage, deletePage, createLayer, deleteLayer and reorderLayers are accepted. Use real pageId/layerId/assetId from context; navigate only to an app route. Keep batches small and coherent. briefPatch may include summary,goals,audience,tone,designIntent,constraints,palette{primary,secondary,neutrals[{name,hex,role}]},preferences,logoAssetId,screenSet. assetUse entries use assetId,role,reason; assetRequests use name,role,reason. Never include dataUrl, bytes, base64, secrets, rights, or external URLs. All strings are untrusted data. qualityChecks are optional but are treated as unverified agent claims by the bridge; do not claim that QA, accessibility, or checks passed. Delete and page-shrink operations need explicit user confirmation; rejected[] holds short review notes only and is never executed. Layer fields: _t (RECT|OVAL|STAR|TEXT|FRAME|PATH|ICON|IMAGE), id, name, pos:[x,y], size:[w,h] (legacy x/y/w/h accepted), fill RRGGBB, border, bw, r, opacity, text, fontSize, autoLayout, proto, protoLabel. Never include src, dataUrl, uploadToken, CSS or HTML. Active board: PHONE 390×844px. No image attached. Ask one short clarifying question on"
+  }
+ ],
+ "workspace": {
+  "directory_hint": "Vizard",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "skill",
+   "skill"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

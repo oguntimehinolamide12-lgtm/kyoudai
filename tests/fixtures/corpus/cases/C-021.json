@@ -1,0 +1,32 @@
+{
+ "case_id": "C-021",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbf00a43bffeeKOCRK183wGsMI",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "You are building an ORIGINAL app, not a clone. Create a small FULL-STACK original app in THIS empty directory: package.j",
+ "prompt": "You are building an ORIGINAL app, not a clone. Create a small FULL-STACK original app in THIS empty directory: package.json (no external network needed at runtime for a smoke test; use Node built-ins, type module), a server.js (Node http server on 127.0.0.1 random port serving a simple HTML page + a JSON /api/ping returning {ok:true} + static frontend), a public/index.html + public/app.js + public/styles.css (original honest UI, accessible, no slop, no invented stats, no keys, no network external), a smoke test test/smoke.test.mjs using node:test (starts server, checks / + /api/ping), .gitignore. No external deps. Do not run anything. Do not read secrets. Write files.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are building an ORIGINAL app, not a clone. Create a small FULL-STACK original app in THIS empty directory: package.json (no external network needed at runtime for a smoke test; use Node built-ins, type module), a server.js (Node http server on 127.0.0.1 random port serving a simple HTML page + a JSON /api/ping returning {ok:true} + static frontend), a public/index.html + public/app.js + public/styles.css (original honest UI, accessible, no slop, no invented stats, no keys, no network external), a smoke test test/smoke.test.mjs using node:test (starts server, checks / + /api/ping), .gitignore. No external deps. Do not run anything. Do not read secrets. Write files."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "ours-fs",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "write",
+   "write",
+   "write"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

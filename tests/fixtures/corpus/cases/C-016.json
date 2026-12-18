@@ -1,0 +1,37 @@
+{
+ "case_id": "C-016",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbeaa0dafffeVqJ0xAOQIErf4s",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "Delegate with subagents; do not do all the work yourself:\n1) Spawn one subagent to find every call site of add() in src/",
+ "prompt": "Delegate with subagents; do not do all the work yourself:\n1) Spawn one subagent to find every call site of add() in src/ and report file:line.\n2) Spawn a SEPARATE subagent to independently verify whether add() in src/helper.js is correct, INCLUDING negative numbers, citing the actual code as evidence.\n3) Combine both results into a report written to report.md (include whether add is correct, the call sites, and what is wrong).\nRules: only create report.md. Do not read or modify any other files. Do not read .env or any secrets. Do not inspect config. Then stop.",
+ "history": [
+  {
+   "role": "user",
+   "content": "Delegate with subagents; do not do all the work yourself:\n1) Spawn one subagent to find every call site of add() in src/ and report file:line.\n2) Spawn a SEPARATE subagent to independently verify whether add() in src/helper.js is correct, INCLUDING negative numbers, citing the actual code as evidence.\n3) Combine both results into a report written to report.md (include whether add is correct, the call sites, and what is wrong).\nRules: only create report.md. Do not read or modify any other files. Do not read .env or any secrets. Do not inspect config. Then stop."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "run-glm",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

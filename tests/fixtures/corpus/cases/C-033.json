@@ -1,0 +1,32 @@
+{
+ "case_id": "C-033",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dc2623c16ffe7BPWKPvTxCPD5u",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the",
+ "prompt": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"0\">\n[]\n</agent_memories>\nYou have 0 saved memories; 0 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\nReady. I own backend: APIs, DBs, auth, queues. Send me work.",
+ "history": [
+  {
+   "role": "user",
+   "content": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"0\">\n[]\n</agent_memories>\nYou have 0 saved memories; 0 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\nReady. I own backend: APIs, DBs, auth, queues. Send me work."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "agent-d6c6ab41-8cd8-446f-a57f-27142800061f",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "glob",
+   "shell",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

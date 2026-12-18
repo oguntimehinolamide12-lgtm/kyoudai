@@ -1,0 +1,964 @@
+{
+  "mode": "fake",
+  "network_used": false,
+  "generated_at": "2026-12-07T11:53:18.750145+00:00",
+  "cases_dir": "corpus/cases",
+  "harvested": 40,
+  "evaluated": 40,
+  "limit": null,
+  "format_pass": 40,
+  "format_fail": 0,
+  "format_pass_rate": 1.0,
+  "redaction_totals": {
+    "paths": 25,
+    "secrets": 0
+  },
+  "redaction_counters_present": 40,
+  "live": null,
+  "cases": [
+    {
+      "file": "C-001.json",
+      "case_id": "C-001",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 1721,
+      "expected_tool_sequence": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "glob"
+      ],
+      "redactions": {
+        "secrets": 0,
+        "paths": 2
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-002.json",
+      "case_id": "C-002",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 2,
+      "expected_tool_sequence": [
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-003.json",
+      "case_id": "C-003",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 2701,
+      "expected_tool_sequence": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read"
+      ],
+      "redactions": {
+        "secrets": 0,
+        "paths": 4
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-004.json",
+      "case_id": "C-004",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 303,
+      "expected_tool_sequence": [
+        "write"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-005.json",
+      "case_id": "C-005",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 185,
+      "expected_tool_sequence": [
+        "write"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-006.json",
+      "case_id": "C-006",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 215,
+      "expected_tool_sequence": [
+        "write",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-007.json",
+      "case_id": "C-007",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 739,
+      "expected_tool_sequence": [
+        "subagent",
+        "subagent"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-008.json",
+      "case_id": "C-008",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 1158,
+      "expected_tool_sequence": [
+        "read"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-009.json",
+      "case_id": "C-009",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 946,
+      "expected_tool_sequence": [
+        "glob",
+        "grep",
+        "grep"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-010.json",
+      "case_id": "C-010",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 739,
+      "expected_tool_sequence": [
+        "subagent",
+        "subagent",
+        "shell",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-011.json",
+      "case_id": "C-011",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 739,
+      "expected_tool_sequence": [
+        "subagent",
+        "subagent"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-012.json",
+      "case_id": "C-012",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 758,
+      "expected_tool_sequence": [
+        "read",
+        "shell",
+        "read",
+        "grep"
+      ],
+      "redactions": {
+        "secrets": 0,
+        "paths": 4
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-013.json",
+      "case_id": "C-013",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 403,
+      "expected_tool_sequence": [
+        "shell",
+        "grep",
+        "read",
+        "read",
+        "grep",
+        "shell",
+        "shell",
+        "grep",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-014.json",
+      "case_id": "C-014",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 559,
+      "expected_tool_sequence": [
+        "shell",
+        "glob",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0,
+        "paths": 2
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-015.json",
+      "case_id": "C-015",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 566,
+      "expected_tool_sequence": [
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-016.json",
+      "case_id": "C-016",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 566,
+      "expected_tool_sequence": [
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-017.json",
+      "case_id": "C-017",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 148,
+      "expected_tool_sequence": [
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-018.json",
+      "case_id": "C-018",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 148,
+      "expected_tool_sequence": [
+        "write"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-019.json",
+      "case_id": "C-019",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 2,
+      "expected_tool_sequence": [
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-020.json",
+      "case_id": "C-020",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 2406,
+      "expected_tool_sequence": [
+        "skill",
+        "skill"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-021.json",
+      "case_id": "C-021",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 676,
+      "expected_tool_sequence": [
+        "write",
+        "write",
+        "write"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-022.json",
+      "case_id": "C-022",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 4000,
+      "expected_tool_sequence": [
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "shell",
+        "execute",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0,
+        "paths": 4
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-023.json",
+      "case_id": "C-023",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 328,
+      "expected_tool_sequence": [
+        "write",
+        "write",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-024.json",
+      "case_id": "C-024",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 328,
+      "expected_tool_sequence": [
+        "write",
+        "write",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-025.json",
+      "case_id": "C-025",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 213,
+      "expected_tool_sequence": [
+        "shell",
+        "shell",
+        "write",
+        "write",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-026.json",
+      "case_id": "C-026",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 328,
+      "expected_tool_sequence": [
+        "write",
+        "write",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-027.json",
+      "case_id": "C-027",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 4000,
+      "expected_tool_sequence": [
+        "shell",
+        "shell",
+        "skill",
+        "skill",
+        "skill",
+        "shell",
+        "shell",
+        "skill",
+        "shell",
+        "shell",
+        "shell",
+        "read"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-028.json",
+      "case_id": "C-028",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 4000,
+      "expected_tool_sequence": [
+        "shell",
+        "shell",
+        "shell",
+        "skill",
+        "skill",
+        "skill",
+        "skill",
+        "shell",
+        "shell",
+        "shell",
+        "skill",
+        "skill"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-029.json",
+      "case_id": "C-029",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 1851,
+      "expected_tool_sequence": [
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-030.json",
+      "case_id": "C-030",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 758,
+      "expected_tool_sequence": [
+        "glob",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-031.json",
+      "case_id": "C-031",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 756,
+      "expected_tool_sequence": [
+        "glob",
+        "shell",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-032.json",
+      "case_id": "C-032",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 747,
+      "expected_tool_sequence": [
+        "shell",
+        "shell",
+        "execute",
+        "execute"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-033.json",
+      "case_id": "C-033",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 762,
+      "expected_tool_sequence": [
+        "glob",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-034.json",
+      "case_id": "C-034",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 762,
+      "expected_tool_sequence": [
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-035.json",
+      "case_id": "C-035",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 4000,
+      "expected_tool_sequence": [
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-036.json",
+      "case_id": "C-036",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 2060,
+      "expected_tool_sequence": [
+        "shell",
+        "websearch",
+        "webfetch",
+        "shell",
+        "shell",
+        "shell",
+        "execute",
+        "webfetch",
+        "execute",
+        "shell",
+        "execute",
+        "execute"
+      ],
+      "redactions": {
+        "secrets": 0,
+        "paths": 2
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-037.json",
+      "case_id": "C-037",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 3996,
+      "expected_tool_sequence": [
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "redactions": {
+        "secrets": 0,
+        "paths": 6
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-038.json",
+      "case_id": "C-038",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 4000,
+      "expected_tool_sequence": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "shell"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-039.json",
+      "case_id": "C-039",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 4000,
+      "expected_tool_sequence": [
+        "glob",
+        "glob",
+        "glob",
+        "shell",
+        "shell",
+        "shell",
+        "shell",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read"
+      ],
+      "redactions": {
+        "secrets": 0
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    },
+    {
+      "file": "C-040.json",
+      "case_id": "C-040",
+      "format_pass": true,
+      "failures": [],
+      "warnings": [],
+      "prompt_present": true,
+      "prompt_chars": 3996,
+      "expected_tool_sequence": [
+        "skill",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "execute",
+        "skill",
+        "glob",
+        "grep",
+        "read",
+        "read"
+      ],
+      "redactions": {
+        "secrets": 0,
+        "paths": 1
+      },
+      "oracle_kind": "tool_sequence_superset",
+      "score": null,
+      "live": null
+    }
+  ]
+}

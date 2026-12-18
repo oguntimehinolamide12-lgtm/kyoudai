@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinsel IDE — Kyoudai</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23e6e6e6' stroke-width='5'/%3E%3Cpath d='M17 21h30M32 21v23' stroke='%23e6e6e6' stroke-width='7'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#000000;
+    --panel:#000000;
+    --border:#262626;
+    --border-strong:#3a3a3a;
+    --text:#e6e6e6;
+    --muted:#9a9a9a;
+    --faint:#5c5c5c;
+    --hover:#111111;
+    --active:#1a1a1a;
+    --ok:#3fb68b;
+    --warn:#d29922;
+    --err:#e5534b;
+    --focus:#7a7a7a;
+    --accent:#e6e6e6;
+    --editor-font-size:13px;
+    --editor-line-height:20px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;border-radius:0}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font:13px/1.45 var(--sans);overflow:hidden;
+  }
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--border);border:2px solid var(--bg)}
+  ::-webkit-scrollbar-thumb:hover{background:var(--border-strong)}
+  *{scrollbar-color:var(--border) var(--bg);scrollbar-width:thin}
+  button{
+    background:var(--bg);color:var(--text);border:1px solid var(--border-strong);
+    padding:4px 10px;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;
+    cursor:pointer;white-space:nowrap;
+  }
+  button:hover{background:var(--hover);border-color:#4a4a4a}
+  button:active{background:var(--active)}
+  button:disabled{color:var(--faint);cursor:default;background:var(--bg)}
+  input,textarea{
+    background:var(--bg);color:var(--text);border:1px solid var(--border);
+    padding:6px 8px;font:12px var(--mono);width:100%;
+  }
+  input:focus,textarea:focus{border-color:var(--accent);outline:1px solid var(--accent);outline-offset:0}
+  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--accent);outline-offset:1px}
+  button.primary{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  button.primary:hover{background:var(--active)}
+  .pill{border:1px solid var(--border-strong);padding:2px 8px;font:10px var(--mono);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:var(--ok)}
+  .pill.err{color:var(--err);border-color:var(--err)}
+  .hidden{display:none !important}
+  .muted{color:var(--muted)}
+  .faint{color:var(--faint)}
+  .err{color:var(--err)}
+  .ok{color:var(--ok)}
+
+  #app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+
+  /* top bar */
+  #topbar{
+    height:34px;flex:none;display:flex;align-items:center;gap:14px;
+    padding:0 10px;border-bottom:1px solid var(--border);background:var(--panel);
+  }
+  .brand{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;color:var(--text)}
+  .brand svg{width:20px;height:20px;flex:none;color:var(--accent)}
+  .brand-sub{font:11px var(--mono);color:var(--muted)}
+  #topbar .spacer{flex:1}
+  #daemon-addr{font:11px var(--mono);color:var(--muted)}
+  .kbd-hint{font:10.5px var(--mono);color:var(--faint)}
+
+  /* workbench row */
+  #workbench{flex:1;display:flex;min-height:0}
+
+  /* activity bar (VS Code style, far left) */
+  #activity-bar{
+    width:52px;flex:none;display:flex;flex-direction:column;border-right:1px solid var(--border);
+    background:var(--panel);padding:4px 0;
+  }
+  #activity-bar .actbtn{
+    border:0;background:none;width:100%;padding:8px 0 6px;text-transform:uppercase;letter-spacing:.08em;
+    font:8.5px var(--mono);color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;
+    border-left:2px solid transparent;white-space:normal;
+  }
+  #activity-bar .actbtn svg{width:21px;height:21px}
+  #activity-bar .actbtn:hover{background:var(--hover);color:var(--text)}
+  #activity-bar .actbtn.on{color:var(--text);border-left-color:var(--accent);background:var(--hover)}
+  #activity-bar .actbtn.on svg{color:var(--accent)}
+  #activity-bar .act-spacer{flex:1}
+  .act-badge{border:1px solid var(--border-strong);color:var(--warn);padding:0 4px;font-size:8px}
+  .side-panel{width:264px;flex:none;border-right:1px solid var(--border)}
+  .side-note{font:11px var(--mono);color:var(--muted);line-height:1.6}
+  .gate-row{margin-bottom:6px}
+  .gate-row .risk-high{color:var(--err)} .gate-row .risk-medium{color:var(--warn)} .gate-row .risk-low{color:var(--muted)}
+  .pane{display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+  .pane-header{
+    flex:none;padding:7px 10px;border-bottom:1px solid var(--border);
+    font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:8px;justify-content:space-between;
+  }
+  .pane-body{flex:1;overflow:auto;padding:10px}
+  .field-label{
+    display:block;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 5px;
+  }
+  .field{margin-bottom:10px}
+  .row{display:flex;gap:6px}
+  .row input{flex:1;min-width:0}
+
+  /* explorer */
+  #explorer{width:264px;flex:none;border-right:1px solid var(--border)}
+  #explorer-hint{font:11px var(--mono);color:var(--faint);line-height:1.6;margin:2px 0 10px}
+  #file-tree{font:11.5px var(--mono);line-height:1.7;color:var(--muted)}
+  #file-tree .tree-msg{white-space:pre-wrap;word-break:break-word}
+  #file-tree ul{list-style:none;margin:0;padding:0}
+  #file-tree li{margin:0}
+  .tree-entry{
+    display:block;width:100%;text-align:left;text-transform:none;letter-spacing:0;
+    border:0;padding:2px 6px;font:11.5px var(--mono);color:var(--text);overflow:hidden;text-overflow:ellipsis;
+  }
+  .tree-entry:hover{background:var(--hover)}
+  .tree-entry .dir-mark{color:var(--faint)}
+
+  /* editor */
+  #editor-area{flex:1;min-width:0}
+  #tabs{
+    flex:none;height:33px;display:flex;align-items:stretch;gap:4px;
+    padding:4px 8px 0;border-bottom:1px solid var(--border);overflow-x:auto;overflow-y:hidden;
+  }
+  .tab{
+    display:flex;align-items:stretch;border:1px solid var(--border);border-bottom:0;background:var(--bg);
+  }
+  .tab.active{border-color:var(--border-strong);box-shadow:inset 0 -2px 0 var(--accent)}
+  .tab-name{
+    border:0;background:none;padding:4px 4px 4px 10px;color:var(--muted);
+    font:11px var(--mono);text-transform:none;letter-spacing:0;
+  }
+  .tab.active .tab-name{color:var(--text)}
+  .tab-name:hover,.tab-close:hover{background:var(--hover)}
+  .tab-close{border:0;background:none;padding:4px 8px 4px 2px;color:var(--faint);text-transform:none;letter-spacing:0}
+  .tab-close:hover{color:var(--text)}
+  #new-tab{flex:none;margin-bottom:4px}
+  #editor-wrap{flex:1;display:flex;min-height:0;overflow:hidden;background:var(--bg)}
+  #line-numbers{
+    flex:none;width:52px;overflow:hidden;background:var(--bg);border-right:1px solid var(--border);
+    padding:10px 8px 10px 0;text-align:right;color:var(--faint);
+    font:var(--editor-font-size)/var(--editor-line-height) var(--mono);white-space:pre;user-select:none;
+  }
+  #editor{
+    flex:1;min-width:0;border:0;resize:none;padding:10px 12px;overflow:auto;
+    font:var(--editor-font-size)/var(--editor-line-height) var(--mono);white-space:pre;tab-size:2;background:var(--bg);color:var(--text);
+  }
+  #editor:focus{outline:none;border:0}
+  #editor::placeholder{color:var(--faint)}
+
+  /* agent sidebar */
+  #agent-sidebar{width:324px;flex:none;border-left:1px solid var(--border)}
+  #goal-input{height:84px;resize:vertical;line-height:1.5;border-left:2px solid var(--accent)}
+  .agent-pill{display:inline-flex;align-items:center;gap:6px}
+  .agent-pill .dot{width:7px;height:7px;background:currentColor;display:inline-block}
+  .kyoudai-link{
+    display:block;width:100%;text-align:left;text-transform:uppercase;letter-spacing:.08em;
+    border:1px solid var(--border);border-left:2px solid var(--accent);margin-bottom:10px;
+  }
+  .kyoudai-link:hover{border-color:var(--accent);background:var(--hover)}
+  #task-status{
+    border:1px solid var(--border);border-left:2px solid var(--accent);padding:8px 10px;font:11px/1.6 var(--mono);
+    color:var(--muted);white-space:pre-wrap;word-break:break-word;margin-bottom:8px;
+  }
+  #task-outcome{
+    margin:0 0 10px;font:11px/1.6 var(--mono);color:var(--text);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .step-row{display:flex;gap:8px;align-items:baseline;padding:2px 0;border-left:1px solid var(--border);padding-left:10px;margin-left:3px}
+  .step-row .sdot{color:var(--accent);flex:none}
+  .step-row.ok .sdot{color:var(--ok)} .step-row.warn .sdot{color:var(--warn)} .step-row.err .sdot{color:var(--err)}
+  .step-row .stxt{flex:1;min-width:0}
+  #gate-card{border:1px solid var(--border-strong);border-left:2px solid var(--accent);padding:9px 10px;margin-bottom:10px}
+  #gate-card .gate-file{font:11px/1.6 var(--mono);color:var(--muted);padding:3px 0;border-bottom:1px solid var(--border)}
+  #gate-card .gate-file:last-child{border-bottom:0}
+  .recent-item:hover{color:var(--text);background:var(--hover);border-left:2px solid var(--accent)}
+  .recent-item{
+    display:block;width:100%;text-align:left;text-transform:none;letter-spacing:0;
+    border:1px solid var(--border);padding:6px 8px;margin-bottom:4px;
+    font:11px/1.5 var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;
+  }
+  .recent-item:hover{color:var(--text);background:var(--hover)}
+  #recent-tasks{margin-top:8px}
+  #recent-tasks .tree-msg{font:11px var(--mono);color:var(--faint);line-height:1.6}
+  .sidebar-note{font:10.5px var(--mono);color:var(--faint);line-height:1.6;margin-top:8px}
+
+  /* settings view (centre panel page) */
+  #settings-view{flex:1;overflow:auto;padding:14px;min-height:0}
+  #settings-view h2{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;margin:0 0 4px}
+  .set-section{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+  .set-row{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--border);padding:9px 10px;margin-bottom:8px;flex-wrap:wrap}
+  .set-row .set-lab{font:11px var(--mono)}
+  .set-row .set-hint{color:var(--faint);font-size:10.5px}
+  .set-row input[type="text"]{width:280px;max-width:100%}
+  .set-row input[type="range"]{width:180px;padding:0;border:0}
+  .set-row select{background:var(--bg);color:var(--text);border:1px solid var(--border-strong);font:11px var(--mono);padding:4px 8px}
+  .swatch-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .swatch{width:26px;height:18px;border:1px solid var(--border-strong);cursor:pointer;padding:0}
+  .swatch.on{outline:2px solid var(--text);outline-offset:2px}
+  .set-row input[type="color"]{width:44px;height:26px;padding:2px}
+  .set-check{display:inline-flex;align-items:center;gap:8px;font:11px var(--mono)}
+  .set-check input{width:auto}
+  .val-pill{font:10px var(--mono);border:1px solid var(--border-strong);padding:2px 8px;white-space:nowrap}
+
+  /* terminal panel (daemon PTY sessions, polled) */
+  #output-panel.term-open{height:38vh;min-height:220px}
+  .panel-tab{border:0;background:none;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font:10px var(--mono);padding:2px 2px;margin-right:14px}
+  .panel-tab:hover{color:var(--text);background:none;border:0}
+  .panel-tab.on{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+  #terminal-view{flex:1;display:flex;flex-direction:column;min-height:0}
+  .term-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 10px;border-bottom:1px solid var(--border)}
+  #term-agents{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .term-chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px 0;align-items:center}
+  .term-chip{border:1px solid var(--border);padding:2px 8px;font:10.5px var(--mono);color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center;background:var(--bg)}
+  .term-chip.on{color:var(--text);border-color:var(--border-strong);box-shadow:inset 0 -2px 0 var(--accent)}
+  .term-chip .cdot.ok{color:var(--ok)} .term-chip .cdot.err{color:var(--err)}
+  .term-chip .term-kill{border:0;background:none;color:var(--faint);padding:0 2px;font:12px var(--mono)}
+  .term-chip .term-kill:hover{color:var(--err);background:none;border:0}
+  #term-wrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+  #term-screen{flex:1;overflow:auto;margin:0;padding:10px;font:12px/1.45 var(--mono);white-space:pre;color:var(--text);background:var(--bg);min-height:60px;outline:none;cursor:text;user-select:text}
+  #term-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;background:transparent;color:transparent;caret-color:transparent;pointer-events:none;font:12px var(--mono)}
+  .term-cursor{background:var(--accent);color:#000;animation:termblink 1.06s steps(1) infinite}
+  #term-screen:not(.term-focused) .term-cursor{animation:none;opacity:.35}
+  @keyframes termblink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+  @media (prefers-reduced-motion: reduce){ .term-cursor{animation:none} }
+
+  /* output panel */
+  #output-panel{
+    height:168px;flex:none;display:flex;flex-direction:column;
+    border-top:1px solid var(--border);background:var(--panel);
+  }
+  #doctor-summary{font:10px var(--mono);letter-spacing:.06em;text-transform:none;color:var(--muted)}
+  #output-log{flex:1;overflow:auto;padding:8px 10px;font:11px/1.65 var(--mono);color:var(--muted)}
+  #output-log .line{white-space:pre-wrap;word-break:break-word}
+  #output-log .line .t{color:var(--faint)}
+  #output-log .line.err{color:var(--err)}
+  #output-log .line.ok{color:var(--ok)}
+  #output-log .line.warn{color:var(--warn)}
+
+  /* status bar */
+  #statusbar{
+    height:26px;flex:none;display:flex;align-items:center;gap:18px;padding:0 10px;
+    border-top:1px solid var(--border);background:var(--panel);
+    font:10.5px var(--mono);color:var(--muted);overflow:hidden;white-space:nowrap;
+  }
+  #status-daemon.ok{color:var(--ok)}
+  #status-daemon.bad{color:var(--err)}
+  #status-save.warn{color:var(--warn)}
+  #statusbar .spacer{flex:1}
+
+  @media (max-width:900px){
+    #explorer{width:200px}
+    #agent-sidebar{width:280px}
+    .kbd-hint{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <span class="brand"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5" y="5" width="54" height="54" stroke-width="4"/><path d="M17 21h30M32 21v23" stroke-width="6"/></svg>Tinsel IDE</span>
+    <span class="brand-sub">Kyoudai</span>
+    <span class="spacer"></span>
+    <span id="daemon-addr">daemon http://127.0.0.1:17841</span>
+    <span class="kbd-hint">Ctrl+Alt+A agent &middot; Ctrl+S guarded</span>
+    <button type="button" id="open-kyoudai-top" class="primary" title="Open the main Kyoudai agent app (same daemon, root UI)">Open Kyoudai &#8599;</button>
+    <button type="button" id="toggle-agent" aria-expanded="true" aria-controls="agent-sidebar">Agent</button>
+  </header>
+
+  <div id="workbench">
+
+    <nav id="activity-bar" aria-label="Activity bar">
+      <button type="button" class="actbtn on" data-act="files" aria-label="Explorer" title="Explorer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span>Files</span>
+      </button>
+      <button type="button" class="actbtn" data-act="search" aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20"/></svg><span>Search</span>
+      </button>
+      <button type="button" class="actbtn" data-act="gate" aria-label="Diff gate queue" title="Diff gate queue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><path d="M6 8v8"/><path d="M18 9.5c0 4.8-5.8 4.6-8.8 5.6"/></svg><span>Gate <span class="act-badge" id="gate-badge" hidden>0</span></span>
+      </button>
+      <button type="button" class="actbtn" data-act="agent" aria-label="Agent terminal" title="Agent terminal — spawn/summon terminal AI agents">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.9 5.8 5.9 1.9-5.9 1.9L12 18.4l-1.9-5.8-5.9-1.9 5.9-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Agent</span>
+      </button>
+      <div class="act-spacer"></div>
+      <button type="button" class="actbtn" data-act="settings" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></svg><span>Settings</span>
+      </button>
+    </nav>
+
+    <aside id="explorer" class="pane" aria-label="File explorer">
+      <div class="pane-header"><span>Explorer</span></div>
+      <div class="pane-body">
+        <div class="field">
+          <label class="field-label" for="workspace-path">Workspace path</label>
+          <div class="row">
+            <input id="workspace-path" type="text" spellcheck="false"
+                   value=".">
+            <button type="button" id="open-workspace">Open</button>
+          </div>
+        </div>
+        <p id="explorer-hint">Not opened yet. Probing daemon&hellip;</p>
+        <div id="file-tree" aria-live="polite"></div>
+      </div>
+    </aside>
+
+    <aside id="search-panel" class="pane side-panel hidden" aria-label="Search">
+      <div class="pane-header"><span>Search</span></div>
+      <div class="pane-body">
+        <div class="field">
+          <label class="field-label" for="search-input">Search the workspace</label>
+          <input id="search-input" type="text" spellcheck="false" placeholder="e.g. where is the diff gate?">
+        </div>
+        <div class="row"><button type="button" id="search-go">Ask agent</button></div>
+        <p class="side-note" id="search-hint">No direct code-search endpoint is wired in the IDE yet, so search runs as an agent goal using Kyoudai&rsquo;s real tools. No fake results are shown here.</p>
+      </div>
+    </aside>
+
+    <aside id="gate-panel" class="pane side-panel hidden" aria-label="Diff gate queue">
+      <div class="pane-header"><span>Diff Gate</span></div>
+      <div class="pane-body">
+        <p class="side-note">Tasks waiting at the human gate (<code>awaiting_gate</code>), from <code>GET /api/tasks</code>.</p>
+        <div class="field"><button type="button" id="refresh-gates">Refresh queue</button></div>
+        <div id="gate-list" aria-live="polite"><p class="tree-msg">Not loaded yet.</p></div>
+      </div>
+    </aside>
+
+    <main id="editor-area" class="pane" aria-label="Editor">
+      <div id="tabs" role="tablist" aria-label="Open files">
+        <button type="button" id="new-tab" title="New scratch tab (memory only)">New scratch</button>
+      </div>
+      <div id="editor-wrap">
+        <div id="line-numbers" aria-hidden="true">1</div>
+        <textarea id="editor" spellcheck="false" aria-label="Editor"
+                  placeholder="No file open. File reading arrives with a daemon file endpoint. Use New scratch for a memory-only buffer."></textarea>
+      </div>
+      <section id="settings-view" class="hidden" aria-label="Settings">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <h2>Settings — Tinsel IDE</h2>
+          <button type="button" id="settings-close">Close settings</button>
+        </div>
+        <p class="side-note">Saved on this machine (localStorage). Accent colour drives the active tab, focus rings, the activity-bar highlight and primary buttons.</p>
+
+        <div class="set-section">Appearance</div>
+        <div class="set-row">
+          <span class="set-lab">Accent colour</span>
+          <span class="swatch-row" id="set-accents">
+            <button type="button" class="swatch" data-accent="#e6e6e6" style="background:#e6e6e6" title="Mono" aria-label="Accent Mono"></button>
+            <button type="button" class="swatch" data-accent="#3fb68b" style="background:#3fb68b" title="Signal green" aria-label="Accent Signal green"></button>
+            <button type="button" class="swatch" data-accent="#d29922" style="background:#d29922" title="Amber" aria-label="Accent Amber"></button>
+            <button type="button" class="swatch" data-accent="#6cb6ff" style="background:#6cb6ff" title="Ice blue" aria-label="Accent Ice blue"></button>
+            <button type="button" class="swatch" data-accent="#a78bfa" style="background:#a78bfa" title="Violet" aria-label="Accent Violet"></button>
+            <input type="color" id="set-accent-custom" value="#e6e6e6" aria-label="Custom accent colour">
+          </span>
+        </div>
+        <div class="set-row">
+          <span class="set-lab">Editor font size <span class="set-hint">11–16px</span></span>
+          <span><input type="range" id="set-font-size" min="11" max="16" step="1" value="13"> <span class="val-pill" id="set-font-size-val">13px</span></span>
+        </div>
+        <div class="set-row">
+          <span class="set-lab">Density <span class="set-hint">editor line-height</span></span>
+          <select id="set-density" aria-label="Density">
+            <option value="comfortable">Comfortable</option>
+            <option value="compact">Compact</option>
+            <option value="relaxed">Relaxed</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <span class="set-lab">Show line numbers</span>
+          <label class="set-check"><input type="checkbox" id="set-line-numbers" checked> On</label>
+        </div>
+        <div class="set-row">
+          <span class="set-lab">Word wrap <span class="set-hint">gutter counts logical lines</span></span>
+          <label class="set-check"><input type="checkbox" id="set-word-wrap"> On</label>
+        </div>
+
+        <div class="set-section">Connection</div>
+        <div class="set-row">
+          <span class="set-lab">Daemon URL <span class="set-hint">changing it re-probes /healthz</span></span>
+          <input type="text" id="set-daemon-url" spellcheck="false" value="http://127.0.0.1:17841">
+        </div>
+        <div class="set-row">
+          <span class="set-lab">Kyoudai app URL <span class="set-hint">target of “Open Kyoudai”</span></span>
+          <input type="text" id="set-kyoudai-url" spellcheck="false" value="http://127.0.0.1:17841/">
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button type="button" id="set-reset">Reset defaults</button>
+        </div>
+        <p class="side-note">Not here: backgrounds/themes beyond accent (true-black stays), any cloud sync (none exists), or a fake terminal.</p>
+      </section>
+    </main>
+
+    <aside id="agent-sidebar" class="pane" aria-label="Kyoudai agent">
+      <div class="pane-header"><span>Kyoudai Agent</span><span class="pill agent-pill" id="agent-status-pill"><span class="dot"></span>daemon: probing</span></div>
+      <div class="pane-body">
+        <button type="button" id="open-kyoudai" class="kyoudai-link" title="Open the main Kyoudai agent app (same daemon, root UI)">Open in Kyoudai app &#8599; <span class="faint">main chat · DiffGate</span></button>
+        <button type="button" id="summon-terminal" class="kyoudai-link" title="Spawn a terminal to summon terminal AI agents">Summon agent terminal</button>
+        <div class="field">
+          <label class="field-label" for="goal-input">Goal</label>
+          <textarea id="goal-input" spellcheck="false" placeholder="Describe the task for the Kyoudai daemon&hellip;"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="agent-workspace">Workspace dir</label>
+          <input id="agent-workspace" type="text" spellcheck="false"
+                 value=".">
+        </div>
+        <div class="row">
+          <button type="button" id="send-task" class="primary">Send task</button>
+          <button type="button" id="stop-poll" disabled>Stop polling</button>
+        </div>
+        <p class="sidebar-note">Ctrl+Enter in Goal sends. Status polls every 2s until awaiting_gate / done / failed / paused.</p>
+
+        <div class="field" style="margin-top:14px">
+          <span class="field-label">Task status</span>
+          <div id="task-status">No task sent in this session.</div>
+          <div id="task-outcome"></div>
+        </div>
+
+        <div id="gate-card" class="hidden" aria-label="Diff gate">
+          <span class="field-label">Diff gate <span id="gate-task-label"></span></span>
+          <div id="gate-files"><p class="tree-msg">Loading diffs…</p></div>
+          <div class="row" style="margin-top:8px">
+            <button type="button" id="gate-apply" class="primary">Apply diffs</button>
+            <button type="button" id="gate-fork">Fork task</button>
+            <button type="button" id="gate-open">In Kyoudai</button>
+          </div>
+          <p class="sidebar-note">Apply uses <code>POST /diffs/apply</code> with no paths, so dangerous paths stay denied server-side. There is no reject endpoint — open Kyoudai to leave a diff unapplied.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Recent tasks</span>
+          <button type="button" id="refresh-tasks">Refresh recent</button>
+          <div id="recent-tasks"><p class="tree-msg">Not loaded yet.</p></div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <section id="output-panel" aria-label="Problems and output">
+    <div class="pane-header">
+      <span>
+        <button type="button" class="panel-tab on" id="panel-tab-output">Problems / Output</button><button type="button" class="panel-tab" id="panel-tab-terminal">Terminal</button>
+      </span>
+      <span id="doctor-summary">doctor: not probed yet</span>
+    </div>
+    <div id="output-log" aria-live="polite"></div>
+    <div id="terminal-view" class="hidden" aria-label="Terminal">
+      <div class="term-toolbar">
+        <button type="button" id="term-new-shell" class="primary" title="Spawn a host shell terminal">+ Shell</button>
+        <span id="term-agents"></span>
+        <button type="button" id="term-ctrlc" title="Send Ctrl+C to the active terminal">^C</button>
+        <button type="button" id="term-kill" title="Kill the active terminal session">Kill</button>
+        <button type="button" id="term-clear" title="Clear this terminal view">Clear</button>
+      </div>
+      <div class="term-chips" id="term-chips"><span class="side-note">No terminal yet — click + Shell or an agent above.</span></div>
+      <div id="term-wrap">
+        <pre id="term-screen" tabindex="0" aria-label="Terminal output. Click and type to interact."></pre>
+        <input id="term-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+               aria-label="Terminal keyboard input">
+      </div>
+    </div>
+  </section>
+
+  <footer id="statusbar">
+    <span id="status-cursor">Ln 1, Col 1</span>
+    <span id="status-file">no file open</span>
+    <span id="status-save"></span>
+    <span class="spacer"></span>
+    <span id="status-daemon">daemon: probing&hellip;</span>
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+/* Tinsel IDE scaffold — vanilla JS, no dependencies.
+   Talks to the Kyoudai daemon by absolute URL. Every fetch is guarded:
+   on failure the UI shows an explicit error, never fabricated data. */
+
+var DAEMON = "http://127.0.0.1:17841";
+var TERMINAL = ["awaiting_gate", "done", "failed", "paused"];
+
+var state = {
+  daemon: "probing",      // "probing" | "connected" | "unreachable"
+  daemonVersion: null,
+  tabs: [],               // scratch buffers only: {id, label, content}
+  activeTabId: null,
+  scratchCounter: 0,
+  pollTimer: null,
+  pollingId: null
+};
+
+function $(id){ return document.getElementById(id); }
+var editorEl = $("editor"), gutterEl = $("line-numbers"), tabsEl = $("tabs");
+var fileTreeEl = $("file-tree"), explorerHintEl = $("explorer-hint");
+var workspaceInput = $("workspace-path"), agentWorkspaceInput = $("agent-workspace");
+var outputLogEl = $("output-log"), doctorSummaryEl = $("doctor-summary");
+var taskStatusEl = $("task-status"), taskOutcomeEl = $("task-outcome");
+var stopPollBtn = $("stop-poll"), sendTaskBtn = $("send-task");
+
+/* ---------- settings (accent, editor, connection; localStorage) ---------- */
+var SETTINGS_KEY = "tinsel.settings.v1";
+var DEFAULT_SETTINGS = {
+  accent: "#e6e6e6",
+  fontSize: 13,
+  density: "comfortable",
+  lineNumbers: true,
+  wordWrap: false,
+  daemonUrl: "http://127.0.0.1:17841",
+  kyoudaiUrl: "http://127.0.0.1:17841/"
+};
+function loadSettings(){
+  var merged = {};
+  Object.keys(DEFAULT_SETTINGS).forEach(function(k){ merged[k] = DEFAULT_SETTINGS[k]; });
+  try {
+    var raw = window.localStorage.getItem(SETTINGS_KEY);
+    if (raw){
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object"){
+        Object.keys(DEFAULT_SETTINGS).forEach(function(k){
+          if (typeof parsed[k] !== "undefined") merged[k] = parsed[k];
+        });
+      }
+    }
+  } catch(e){ /* storage unavailable (e.g. blocked): defaults apply in-memory */ }
+  return merged;
+}
+var settings = loadSettings();
+function saveSettings(){
+  try { window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+  catch(e){ log("Settings could not be saved (localStorage unavailable): " + errText(e), "warn"); }
+}
+function densityLineHeight(fontSize, density){
+  if (density === "compact") return fontSize + 4;
+  if (density === "relaxed") return fontSize + 9;
+  return fontSize + 7;
+}
+function syncSettingsControls(){
+  var set = function(id, fn){ var el = $(id); if (el) fn(el); };
+  set("set-font-size", function(el){ el.value = settings.fontSize; });
+  set("set-font-size-val", function(el){ el.textContent = settings.fontSize + "px"; });
+  set("set-density", function(el){ el.value = settings.density; });
+  set("set-line-numbers", function(el){ el.checked = !!settings.lineNumbers; });
+  set("set-word-wrap", function(el){ el.checked = !!settings.wordWrap; });
+  set("set-daemon-url", function(el){ el.value = settings.daemonUrl; });
+  set("set-kyoudai-url", function(el){ el.value = settings.kyoudaiUrl; });
+  set("set-accent-custom", function(el){ if (/^#[0-9a-f]{6}$/i.test(settings.accent)) el.value = settings.accent; });
+  document.querySelectorAll("#set-accents .swatch").forEach(function(b){
+    var on = String(b.getAttribute("data-accent") || "").toLowerCase() === String(settings.accent).toLowerCase();
+    b.classList.toggle("on", on);
+  });
+}
+function applySettings(save){
+  if (!/^#[0-9a-f]{6}$/i.test(settings.accent)) settings.accent = DEFAULT_SETTINGS.accent;
+  settings.fontSize = Math.min(16, Math.max(11, parseInt(settings.fontSize, 10) || 13));
+  if (["comfortable", "compact", "relaxed"].indexOf(settings.density) < 0) settings.density = "comfortable";
+  settings.daemonUrl = String(settings.daemonUrl || DEFAULT_SETTINGS.daemonUrl).replace(/\/+$/, "") || DEFAULT_SETTINGS.daemonUrl;
+  settings.kyoudaiUrl = String(settings.kyoudaiUrl || DEFAULT_SETTINGS.kyoudaiUrl);
+  DAEMON = settings.daemonUrl;
+  var root = document.documentElement;
+  root.style.setProperty("--accent", settings.accent);
+  root.style.setProperty("--editor-font-size", settings.fontSize + "px");
+  root.style.setProperty("--editor-line-height", densityLineHeight(settings.fontSize, settings.density) + "px");
+  gutterEl.classList.toggle("hidden", !settings.lineNumbers);
+  editorEl.setAttribute("wrap", settings.wordWrap ? "soft" : "off");
+  editorEl.style.whiteSpace = settings.wordWrap ? "normal" : "pre";
+  var addr = $("daemon-addr");
+  if (addr) addr.textContent = "daemon " + DAEMON;
+  syncSettingsControls();
+  if (save) saveSettings();
+}
+function openSettings(){
+  var view = $("settings-view"), wrap = $("editor-wrap");
+  if (view) view.classList.remove("hidden");
+  if (wrap) wrap.classList.add("hidden");
+  syncSettingsControls();
+}
+function closeSettings(){
+  var view = $("settings-view"), wrap = $("editor-wrap");
+  if (view) view.classList.add("hidden");
+  if (wrap) wrap.classList.remove("hidden");
+  editorEl.focus();
+}
+function wireSettings(){
+  document.querySelectorAll("#set-accents .swatch").forEach(function(b){
+    b.addEventListener("click", function(){
+      settings.accent = b.getAttribute("data-accent");
+      applySettings(true);
+      log("Settings: accent " + settings.accent + " saved.", "ok");
+    });
+  });
+  var custom = $("set-accent-custom");
+  if (custom) custom.addEventListener("input", function(){
+    settings.accent = custom.value;
+    applySettings(true);
+  });
+  var fs = $("set-font-size");
+  if (fs) fs.addEventListener("input", function(){
+    settings.fontSize = parseInt(fs.value, 10);
+    applySettings(true);
+  });
+  var den = $("set-density");
+  if (den) den.addEventListener("change", function(){ settings.density = den.value; applySettings(true); });
+  var ln = $("set-line-numbers");
+  if (ln) ln.addEventListener("change", function(){ settings.lineNumbers = ln.checked; applySettings(true); });
+  var ww = $("set-word-wrap");
+  if (ww) ww.addEventListener("change", function(){ settings.wordWrap = ww.checked; applySettings(true); });
+  var du = $("set-daemon-url");
+  if (du) du.addEventListener("change", function(){
+    var oldDaemon = settings.daemonUrl;
+    settings.daemonUrl = du.value.trim().replace(/\/+$/, "") || DEFAULT_SETTINGS.daemonUrl;
+    if (settings.kyoudaiUrl === oldDaemon + "/") settings.kyoudaiUrl = settings.daemonUrl + "/";
+    applySettings(true);
+    log("Settings: daemon URL set to " + DAEMON + " — re-probing.", "ok");
+    probeHealthz().then(function(){ return probeDoctor(); });
+  });
+  var ku = $("set-kyoudai-url");
+  if (ku) ku.addEventListener("change", function(){
+    settings.kyoudaiUrl = ku.value.trim() || DEFAULT_SETTINGS.kyoudaiUrl;
+    applySettings(true);
+  });
+  var reset = $("set-reset");
+  if (reset) reset.addEventListener("click", function(){
+    settings = loadSettingsDefault();
+    applySettings(true);
+    log("Settings reset to defaults.", "ok");
+  });
+  var close = $("settings-close");
+  if (close) close.addEventListener("click", closeSettings);
+}
+function loadSettingsDefault(){
+  var copy = {};
+  Object.keys(DEFAULT_SETTINGS).forEach(function(k){ copy[k] = DEFAULT_SETTINGS[k]; });
+  return copy;
+}
+function openKyoudaiApp(){
+  var url = settings.kyoudaiUrl;
+  log("Opening Kyoudai agent app: " + url);
+  var w = window.open(url, "_blank", "noopener");
+  if (!w) log("Browser blocked the Kyoudai window — open this URL manually: " + url, "warn");
+}
+
+/* ---------- output log ---------- */
+function log(msg, kind){
+  var line = document.createElement("div");
+  line.className = "line" + (kind ? " " + kind : "");
+  var t = document.createElement("span");
+  t.className = "t";
+  t.textContent = new Date().toLocaleTimeString() + "  ";
+  line.appendChild(t);
+  line.appendChild(document.createTextNode(String(msg)));
+  outputLogEl.appendChild(line);
+  while (outputLogEl.childNodes.length > 300) outputLogEl.removeChild(outputLogEl.firstChild);
+  outputLogEl.scrollTop = outputLogEl.scrollHeight;
+}
+
+/* ---------- fetch helper (guarded, timed out) ---------- */
+function fetchJson(url, options, timeoutMs){
+  var opts = options || {};
+  var ms = timeoutMs || 5000;
+  var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  if (controller) opts.signal = controller.signal;
+  var timer = controller ? setTimeout(function(){ controller.abort(); }, ms) : null;
+  return fetch(url, opts).then(function(res){
+    if (timer) clearTimeout(timer);
+    return res.text().then(function(text){
+      var data = null;
+      try { data = text ? JSON.parse(text) : null; } catch(e){ data = null; }
+      return { ok: res.ok, status: res.status, data: data, text: text };
+    });
+  }).catch(function(err){
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+function errText(err){
+  if (err && err.name === "AbortError") return "request timed out";
+  return (err && err.message) ? err.message : String(err);
+}
+function apiErrorMessage(result){
+  if (result.data && result.data.error && result.data.error.message) return result.data.error.message;
+  if (result.data && result.data.error) return JSON.stringify(result.data.error);
+  return "HTTP " + result.status + (result.text ? " — " + result.text.slice(0, 200) : "");
+}
+
+/* ---------- daemon state ---------- */
+function setDaemon(s, version){
+  state.daemon = s;
+  state.daemonVersion = version || null;
+  var el = $("status-daemon");
+  el.className = s === "connected" ? "ok" : (s === "unreachable" ? "bad" : "");
+  if (s === "connected") el.textContent = "daemon: connected" + (version ? " (v" + version + ")" : "");
+  else if (s === "unreachable") el.textContent = "daemon: unreachable";
+  else el.textContent = "daemon: probing\u2026";
+  var pill = $("agent-status-pill");
+  if (pill){
+    pill.className = "pill agent-pill" + (s === "connected" ? " ok" : (s === "unreachable" ? " err" : ""));
+    pill.innerHTML = "";
+    var dot = document.createElement("span");
+    dot.className = "dot";
+    pill.appendChild(dot);
+    pill.appendChild(document.createTextNode(
+      s === "connected" ? "daemon: connected" : (s === "unreachable" ? "daemon: unreachable" : "daemon: probing")));
+  }
+}
+function daemonPhrase(){
+  if (state.daemon === "connected") return "daemon: connected" + (state.daemonVersion ? " (v" + state.daemonVersion + ")" : "");
+  if (state.daemon === "unreachable") return "daemon: unreachable";
+  return "daemon: probing";
+}
+
+function probeHealthz(){
+  return fetchJson(DAEMON + "/healthz", { headers: { "Accept": "application/json" } })
+    .then(function(r){
+      if (!r.ok) throw new Error(apiErrorMessage(r));
+      var version = (r.data && r.data.version) ? String(r.data.version) : null;
+      setDaemon("connected", version);
+      return true;
+    })
+    .catch(function(err){
+      setDaemon("unreachable", null);
+      log("GET /healthz failed: " + errText(err) + " — daemon unreachable at " + DAEMON, "err");
+      return false;
+    });
+}
+
+function doctorCounts(data){
+  if (!data || typeof data !== "object") return null;
+  if (data.summary && typeof data.summary === "object"){
+    var s = data.summary;
+    if (typeof s.pass === "number") return { pass: s.pass, warn: s.warn || 0, fail: s.fail || 0 };
+  }
+  if (Array.isArray(data.probes)){
+    var c = { pass: 0, warn: 0, fail: 0 };
+    data.probes.forEach(function(p){
+      if (p && p.status === "pass") c.pass++;
+      else if (p && p.status === "warn") c.warn++;
+      else if (p && p.status === "fail") c.fail++;
+    });
+    return c;
+  }
+  return null;
+}
+function probeDoctor(){
+  return fetchJson(DAEMON + "/api/doctor", { headers: { "Accept": "application/json" } }, 10000)
+    .then(function(r){
+      if (!r.ok) throw new Error(apiErrorMessage(r));
+      var c = doctorCounts(r.data);
+      if (!c){
+        doctorSummaryEl.textContent = "doctor: reachable, but no pass/warn/fail counts in response";
+        log("GET /api/doctor: reachable, but response had no summary counts to show.", "warn");
+        return;
+      }
+      doctorSummaryEl.textContent = "doctor: pass " + c.pass + " \u00B7 warn " + c.warn + " \u00B7 fail " + c.fail;
+      log("Doctor: pass " + c.pass + ", warn " + c.warn + ", fail " + c.fail + " (counts only).",
+          c.fail > 0 ? "err" : (c.warn > 0 ? "warn" : "ok"));
+    })
+    .catch(function(err){
+      doctorSummaryEl.textContent = "doctor: unreachable";
+      log("GET /api/doctor failed: " + errText(err), "err");
+    });
+}
+
+/* ---------- explorer ---------- */
+function syncWorkspace(fromEl, toEl){
+  toEl.value = fromEl.value;
+}
+workspaceInput.addEventListener("input", function(){ syncWorkspace(workspaceInput, agentWorkspaceInput); });
+agentWorkspaceInput.addEventListener("input", function(){ syncWorkspace(agentWorkspaceInput, workspaceInput); });
+
+function treeMessage(text){
+  fileTreeEl.textContent = "";
+  var p = document.createElement("p");
+  p.className = "tree-msg";
+  p.textContent = text;
+  fileTreeEl.appendChild(p);
+}
+
+function normalizeEntries(data){
+  if (Array.isArray(data)) return data;
+  if (!data || typeof data !== "object") return null;
+  if (Array.isArray(data.entries)) return data.entries;
+  if (Array.isArray(data.files)) return data.files;
+  if (Array.isArray(data.children)) return data.children;
+  if (Array.isArray(data.tree)) return data.tree;
+  return null;
+}
+function entryName(entry){
+  if (typeof entry === "string") return entry;
+  if (entry && typeof entry === "object"){
+    if (entry.name) return String(entry.name);
+    if (entry.path) return String(entry.path);
+  }
+  return JSON.stringify(entry);
+}
+function entryIsDir(entry){
+  if (!entry || typeof entry !== "object") return false;
+  return !!(entry.is_dir || entry.isDir || entry.type === "dir" || entry.type === "directory");
+}
+
+function renderEntries(entries, ws){
+  fileTreeEl.textContent = "";
+  if (entries.length === 0){
+    treeMessage("Daemon returned 0 entries for:\n" + ws);
+    return;
+  }
+  var ul = document.createElement("ul");
+  entries.forEach(function(entry){
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tree-entry";
+    btn.textContent = entryName(entry);
+    if (entryIsDir(entry)){
+      var mark = document.createElement("span");
+      mark.className = "dir-mark";
+      mark.textContent = " /";
+      btn.appendChild(mark);
+    }
+    btn.addEventListener("click", function(){
+      log("File open is not available yet: no daemon file-read endpoint is in use by this scaffold. Entry: " + entryName(entry), "warn");
+    });
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  fileTreeEl.appendChild(ul);
+  log("Listed " + entries.length + " entries for " + ws + " via GET /api/files.");
+}
+
+function openWorkspace(){
+  var ws = workspaceInput.value.trim();
+  if (!ws){
+    treeMessage("Workspace path is empty — nothing opened.");
+    log("Explorer: workspace path is empty.", "warn");
+    return;
+  }
+  agentWorkspaceInput.value = ws;
+  treeMessage("Requesting file listing from daemon\u2026");
+  log("Explorer: opening " + ws + " — probing daemon, then GET /api/files?path=<workspace>.");
+  probeHealthz().then(function(){
+    return fetchJson(DAEMON + "/api/files?path=" + encodeURIComponent(ws),
+                     { headers: { "Accept": "application/json" } });
+  }).then(function(r){
+    if (r.ok){
+      var entries = normalizeEntries(r.data);
+      if (!entries){
+        var keys = (r.data && typeof r.data === "object") ? Object.keys(r.data).join(", ") : "(no object body)";
+        treeMessage("Listing endpoint responded 200, but its shape is not recognised yet (keys: " + keys + ").\nNo entries rendered — none fabricated.\n" + daemonPhrase());
+        log("GET /api/files returned 200 with an unrecognised shape (keys: " + keys + ").", "warn");
+        return;
+      }
+      explorerHintEl.textContent = "Listing from daemon for: " + ws;
+      renderEntries(entries, ws);
+      return;
+    }
+    if (r.status === 404){
+      treeMessage("File listing endpoint not available yet — " + daemonPhrase() + ".\nGET /api/files?path=<workspace> returned 404. No files are shown, and none are fabricated.");
+      explorerHintEl.textContent = "No listing endpoint yet. " + daemonPhrase() + ".";
+      log("GET /api/files returned 404 — file listing endpoint not available yet (" + daemonPhrase() + ").", "warn");
+      return;
+    }
+    treeMessage("File listing failed (" + apiErrorMessage(r) + ").\n" + daemonPhrase());
+    explorerHintEl.textContent = "Listing failed. " + daemonPhrase() + ".";
+    log("GET /api/files failed: " + apiErrorMessage(r), "err");
+  }).catch(function(err){
+    setDaemon("unreachable", null);
+    treeMessage("Daemon unreachable — could not fetch file listing.\nGET /api/files failed: " + errText(err) + "\nNo files are shown, and none are fabricated.");
+    explorerHintEl.textContent = "Daemon unreachable. " + daemonPhrase() + ".";
+    log("GET /api/files failed: " + errText(err) + " — daemon unreachable.", "err");
+  });
+}
+$("open-workspace").addEventListener("click", openWorkspace);
+workspaceInput.addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); openWorkspace(); }
+});
+
+/* ---------- editor tabs (scratch buffers, memory only) ---------- */
+function activeTab(){
+  for (var i = 0; i < state.tabs.length; i++) if (state.tabs[i].id === state.activeTabId) return state.tabs[i];
+  return null;
+}
+function updateGutter(){
+  var count = editorEl.value.split("\n").length;
+  var lines = [];
+  for (var i = 1; i <= count; i++) lines.push(String(i));
+  gutterEl.textContent = lines.join("\n");
+  gutterEl.scrollTop = editorEl.scrollTop;
+}
+function updateCursor(){
+  var upto = editorEl.value.slice(0, editorEl.selectionStart || 0);
+  var parts = upto.split("\n");
+  var line = parts.length;
+  var col = parts[parts.length - 1].length + 1;
+  $("status-cursor").textContent = "Ln " + line + ", Col " + col;
+}
+function refreshFileStatus(){
+  var tab = activeTab();
+  $("status-file").textContent = tab ? (tab.label + " (scratch, memory only)") : "no file open";
+}
+function applyActiveTab(){
+  var tab = activeTab();
+  editorEl.value = tab ? tab.content : "";
+  editorEl.placeholder = tab
+    ? "Scratch buffer — changes live in memory only until the diff gate exists."
+    : "No file open. File reading arrives with a daemon file endpoint. Use New scratch for a memory-only buffer.";
+  updateGutter();
+  updateCursor();
+  refreshFileStatus();
+}
+function renderTabs(){
+  var existing = tabsEl.querySelectorAll(".tab");
+  existing.forEach(function(n){ n.remove(); });
+  state.tabs.forEach(function(tab){
+    var wrap = document.createElement("div");
+    wrap.className = "tab" + (tab.id === state.activeTabId ? " active" : "");
+    wrap.setAttribute("role", "presentation");
+
+    var nameBtn = document.createElement("button");
+    nameBtn.type = "button";
+    nameBtn.className = "tab-name";
+    nameBtn.setAttribute("role", "tab");
+    nameBtn.setAttribute("aria-selected", tab.id === state.activeTabId ? "true" : "false");
+    nameBtn.textContent = tab.label;
+    nameBtn.addEventListener("click", function(){
+      var cur = activeTab();
+      if (cur) cur.content = editorEl.value;
+      state.activeTabId = tab.id;
+      setSaveState("");
+      renderTabs();
+      applyActiveTab();
+      editorEl.focus();
+    });
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "tab-close";
+    closeBtn.setAttribute("aria-label", "Close " + tab.label);
+    closeBtn.textContent = "\u00D7";
+    closeBtn.addEventListener("click", function(){
+      var idx = state.tabs.indexOf(tab);
+      if (idx >= 0) state.tabs.splice(idx, 1);
+      if (state.activeTabId === tab.id){
+        state.activeTabId = state.tabs.length ? state.tabs[state.tabs.length - 1].id : null;
+        setSaveState("");
+      }
+      renderTabs();
+      applyActiveTab();
+    });
+
+    wrap.appendChild(nameBtn);
+    wrap.appendChild(closeBtn);
+    tabsEl.insertBefore(wrap, $("new-tab"));
+  });
+}
+function newScratchTab(){
+  var cur = activeTab();
+  if (cur) cur.content = editorEl.value;
+  state.scratchCounter += 1;
+  var tab = { id: "scratch-" + state.scratchCounter, label: "scratch-" + state.scratchCounter, content: "" };
+  state.tabs.push(tab);
+  state.activeTabId = tab.id;
+  setSaveState("");
+  renderTabs();
+  applyActiveTab();
+  editorEl.focus();
+  log("New scratch tab \"" + tab.label + "\" (memory only — no file on disk).");
+}
+$("new-tab").addEventListener("click", newScratchTab);
+
+function setSaveState(text, warn){
+  var el = $("status-save");
+  el.textContent = text || "";
+  el.className = warn ? "warn" : "";
+}
+editorEl.addEventListener("input", function(){
+  var tab = activeTab();
+  if (tab) tab.content = editorEl.value;
+  setSaveState(tab ? "" : "");
+  updateGutter();
+  updateCursor();
+});
+editorEl.addEventListener("scroll", function(){ gutterEl.scrollTop = editorEl.scrollTop; });
+editorEl.addEventListener("click", updateCursor);
+editorEl.addEventListener("keyup", updateCursor);
+editorEl.addEventListener("select", updateCursor);
+editorEl.addEventListener("keydown", function(e){
+  if (e.key === "Tab"){
+    e.preventDefault();
+    var start = editorEl.selectionStart || 0;
+    var end = editorEl.selectionEnd || 0;
+    editorEl.value = editorEl.value.slice(0, start) + "  " + editorEl.value.slice(end);
+    editorEl.selectionStart = editorEl.selectionEnd = start + 2;
+    editorEl.dispatchEvent(new Event("input"));
+  }
+});
+
+/* ---------- agent sidebar ---------- */
+var sidebarEl = $("agent-sidebar");
+var toggleBtn = $("toggle-agent");
+function setSidebar(open){
+  sidebarEl.classList.toggle("hidden", !open);
+  toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) $("goal-input").focus();
+}
+function toggleSidebar(){ setSidebar(sidebarEl.classList.contains("hidden")); }
+toggleBtn.addEventListener("click", toggleSidebar);
+
+function stopPolling(reason){
+  if (state.pollTimer !== null){ clearInterval(state.pollTimer); state.pollTimer = null; }
+  state.pollingId = null;
+  stopPollBtn.disabled = true;
+  if (reason) log(reason);
+}
+stopPollBtn.addEventListener("click", function(){
+  var id = state.pollingId;
+  stopPolling();
+  taskStatusEl.textContent = "Polling stopped" + (id ? " for task " + id : "") + " (user request).";
+  log("Polling stopped by user" + (id ? " for task " + id : "") + ".");
+});
+
+function renderOutcome(task){
+  taskOutcomeEl.textContent = "";
+  if (!task || typeof task !== "object") return;
+  var lines = [];
+  if (task.outcome === null || typeof task.outcome === "undefined") lines.push("outcome: (none yet)");
+  else if (typeof task.outcome === "string") lines.push("outcome: " + task.outcome);
+  else lines.push("outcome: " + JSON.stringify(task.outcome, null, 2));
+  if (task.next_action) lines.push("next_action: " + (typeof task.next_action === "string" ? task.next_action : JSON.stringify(task.next_action)));
+  if (typeof task.step_count === "number") lines.push("steps: " + task.step_count);
+  lines.join("\n").split("\n").forEach(function(line){
+    if (!line.trim()) return;
+    var row = document.createElement("div");
+    var low = line.toLowerCase();
+    var kind = "";
+    if (low.indexOf("fail") >= 0 || low.indexOf("error") >= 0) kind = "err";
+    else if (low.indexOf("awaiting") >= 0 || low.indexOf("wait") >= 0) kind = "warn";
+    else if (low.indexOf("done") >= 0 || low.indexOf(" pass") >= 0 || low.indexOf("complete") >= 0) kind = "ok";
+    row.className = "step-row" + (kind ? " " + kind : "");
+    var dot = document.createElement("span");
+    dot.className = "sdot";
+    dot.textContent = kind === "err" ? "\u2717" : (kind === "warn" ? "\u25CB" : "\u25CF");
+    var txt = document.createElement("span");
+    txt.className = "stxt";
+    txt.textContent = line;
+    row.appendChild(dot);
+    row.appendChild(txt);
+    taskOutcomeEl.appendChild(row);
+  });
+}
+
+function pollOnce(id){
+  fetchJson(DAEMON + "/api/tasks/" + encodeURIComponent(id), { headers: { "Accept": "application/json" } })
+    .then(function(r){
+      if (!r.ok) throw new Error(apiErrorMessage(r));
+      var task = r.data || {};
+      var status = task.status || "(no status in response)";
+      var terminal = TERMINAL.indexOf(status) >= 0;
+      taskStatusEl.textContent =
+        (terminal ? "Task " + id + ": " + status + " (terminal — polling stopped)" :
+                    "Task " + id + ": " + status + " — polling every 2s\u2026");
+      renderOutcome(task);
+      if (status === "awaiting_gate") loadGate(id);
+      else hideGate();
+      if (terminal){
+        stopPolling("Task " + id + " reached terminal status \"" + status + "\".");
+        log("Task " + id + " finished polling: status \"" + status + "\".",
+            status === "failed" ? "err" : "ok");
+        refreshRecent();
+      }
+    })
+    .catch(function(err){
+      stopPolling();
+      taskStatusEl.textContent = "Polling task " + id + " failed: " + errText(err) + " — polling stopped.";
+      taskOutcomeEl.textContent = "";
+      hideGate();
+      log("GET /api/tasks/" + id + " failed: " + errText(err) + " — polling stopped.", "err");
+    });
+}
+function startPolling(id){
+  stopPolling();
+  hideGate();
+  state.pollingId = id;
+  stopPollBtn.disabled = false;
+  taskStatusEl.textContent = "Task " + id + ": polling every 2s\u2026";
+  taskOutcomeEl.textContent = "";
+  log("Polling task " + id + " every 2s until " + TERMINAL.join(" / ") + ".");
+  pollOnce(id);
+  state.pollTimer = setInterval(function(){
+    if (state.pollingId === id) pollOnce(id);
+  }, 2000);
+}
+
+function extractTaskId(data){
+  if (!data || typeof data !== "object") return null;
+  if (data.task_id) return String(data.task_id);
+  if (data.id) return String(data.id);
+  if (data.task && typeof data.task === "object"){
+    if (data.task.task_id) return String(data.task.task_id);
+    if (data.task.id) return String(data.task.id);
+  }
+  return null;
+}
+
+function sendTask(){
+  var goal = $("goal-input").value.trim();
+  var ws = agentWorkspaceInput.value.trim();
+  if (!goal){
+    taskStatusEl.textContent = "Goal is empty — nothing sent.";
+    log("Send blocked: goal is empty.", "warn");
+    $("goal-input").focus();
+    return;
+  }
+  if (!ws){
+    taskStatusEl.textContent = "Workspace dir is empty — nothing sent.";
+    log("Send blocked: workspace dir is empty.", "warn");
+    agentWorkspaceInput.focus();
+    return;
+  }
+  workspaceInput.value = ws;
+  sendTaskBtn.disabled = true;
+  taskStatusEl.textContent = "Sending POST /api/tasks\u2026";
+  log("POST /api/tasks  {goal, workspace_dir: \"" + ws + "\"}");
+  fetchJson(DAEMON + "/api/tasks", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ goal: goal, workspace_dir: ws })
+  }).then(function(r){
+    sendTaskBtn.disabled = false;
+    if (!r.ok){
+      taskStatusEl.textContent = "POST /api/tasks failed: " + apiErrorMessage(r);
+      taskOutcomeEl.textContent = "";
+      log("POST /api/tasks failed: " + apiErrorMessage(r), "err");
+      return;
+    }
+    var id = extractTaskId(r.data);
+    if (!id){
+      var keys = (r.data && typeof r.data === "object") ? Object.keys(r.data).join(", ") : "(no object body)";
+      taskStatusEl.textContent = "POST /api/tasks succeeded but the response contained no task_id (keys: " + keys + "). Polling not started.";
+      log("POST /api/tasks succeeded but no task_id was found (keys: " + keys + ").", "warn");
+      return;
+    }
+    log("Task created: " + id, "ok");
+    startPolling(id);
+    refreshRecent();
+  }).catch(function(err){
+    sendTaskBtn.disabled = false;
+    setDaemon("unreachable", null);
+    taskStatusEl.textContent = "POST /api/tasks failed: " + errText(err) + " — daemon unreachable at " + DAEMON + ".";
+    taskOutcomeEl.textContent = "";
+    log("POST /api/tasks failed: " + errText(err) + " — daemon unreachable.", "err");
+  });
+}
+sendTaskBtn.addEventListener("click", sendTask);
+$("goal-input").addEventListener("keydown", function(e){
+  if (e.key === "Enter" && e.ctrlKey){ e.preventDefault(); sendTask(); }
+});
+
+/* ---------- diff gate card (real /diffs + /diffs/apply + /fork) ---------- */
+var gateTaskId = null;
+function hideGate(){
+  gateTaskId = null;
+  var card = $("gate-card");
+  if (card) card.classList.add("hidden");
+}
+function loadGate(id){
+  gateTaskId = id;
+  var card = $("gate-card");
+  var filesEl = $("gate-files");
+  var label = $("gate-task-label");
+  if (!card || !filesEl) return;
+  card.classList.remove("hidden");
+  if (label) label.textContent = "· " + id;
+  filesEl.textContent = "";
+  var loading = document.createElement("p");
+  loading.className = "tree-msg";
+  loading.textContent = "Loading diffs for " + id + "\u2026";
+  filesEl.appendChild(loading);
+  fetchJson(DAEMON + "/api/tasks/" + encodeURIComponent(id) + "/diffs", { headers: { "Accept": "application/json" } }, 10000)
+    .then(function(r){
+      if (!r.ok){ throw new Error(apiErrorMessage(r)); }
+      var files = (r.data && Array.isArray(r.data.files)) ? r.data.files : null;
+      filesEl.textContent = "";
+      if (!files){
+        var m = document.createElement("p");
+        m.className = "tree-msg";
+        m.textContent = "GET /diffs responded, but no files array was found in the body.";
+        filesEl.appendChild(m);
+        log("GET /api/tasks/" + id + "/diffs: no files array in response.", "warn");
+        return;
+      }
+      if (files.length === 0){
+        var e = document.createElement("p");
+        e.className = "tree-msg";
+        e.textContent = "No file changes reported for this task.";
+        filesEl.appendChild(e);
+        return;
+      }
+      files.forEach(function(f){
+        var row = document.createElement("div");
+        row.className = "gate-file";
+        var pathEl = document.createElement("span");
+        pathEl.textContent = String(f.path || "(no path)") + (f.deleted ? " (deleted)" : "");
+        var counts = document.createElement("span");
+        counts.className = "ok";
+        counts.textContent = " +" + (f.additions || 0);
+        var dels = document.createElement("span");
+        dels.className = "err";
+        dels.textContent = " -" + (f.deletions || 0);
+        row.appendChild(pathEl);
+        row.appendChild(counts);
+        row.appendChild(dels);
+        var risk = document.createElement("span");
+        risk.className = "faint";
+        var reasons = (f.risk_reasons && f.risk_reasons.length) ? " · " + f.risk_reasons.join("; ") : "";
+        var tests = (Array.isArray(f.tests) && f.tests.length) ? " · tests: " + f.tests.length : "";
+        risk.textContent = " · risk: " + (f.risk_level || "?") + reasons + tests;
+        row.appendChild(risk);
+        filesEl.appendChild(row);
+      });
+      log("Diff gate: " + files.length + " file(s) for task " + id + ".", "ok");
+    })
+    .catch(function(err){
+      filesEl.textContent = "";
+      var m = document.createElement("p");
+      m.className = "tree-msg";
+      m.textContent = "Diffs unavailable: " + errText(err) + " — " + daemonPhrase() + ".";
+      filesEl.appendChild(m);
+      log("GET /api/tasks/" + id + "/diffs failed: " + errText(err), "err");
+    });
+}
+function gateApply(){
+  if (!gateTaskId){ log("Diff gate Apply: no task at the gate.", "warn"); return; }
+  var id = gateTaskId;
+  var btn = $("gate-apply");
+  if (btn) btn.disabled = true;
+  log("POST /api/tasks/" + id + "/diffs/apply  {} (dangerous paths stay denied server-side)");
+  fetchJson(DAEMON + "/api/tasks/" + encodeURIComponent(id) + "/diffs/apply", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({})
+  }, 15000).then(function(r){
+    if (btn) btn.disabled = false;
+    if (!r.ok){
+      taskStatusEl.textContent = "Apply failed for task " + id + ": " + apiErrorMessage(r);
+      log("POST /diffs/apply failed: " + apiErrorMessage(r), "err");
+      return;
+    }
+    var applied = (r.data && Array.isArray(r.data.applied)) ? r.data.applied : [];
+    var denied = (r.data && Array.isArray(r.data.denied)) ? r.data.denied : [];
+    taskStatusEl.textContent = "Applied for task " + id + ": " + (applied.length ? applied.join(", ") : "nothing applied") +
+      (denied.length ? " · denied (dangerous, apply in Kyoudai by path): " + denied.join(", ") : "");
+    log("Diffs applied for " + id + ": " + (applied.join(", ") || "(none)"), "ok");
+    hideGate();
+    refreshRecent();
+    refreshGateList();
+  }).catch(function(err){
+    if (btn) btn.disabled = false;
+    taskStatusEl.textContent = "Apply failed: " + errText(err);
+    log("POST /diffs/apply failed: " + errText(err), "err");
+  });
+}
+function gateFork(){
+  if (!gateTaskId){ log("Diff gate Fork: no task at the gate.", "warn"); return; }
+  var id = gateTaskId;
+  var btn = $("gate-fork");
+  if (btn) btn.disabled = true;
+  fetchJson(DAEMON + "/api/tasks/" + encodeURIComponent(id) + "/fork", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({})
+  }, 10000).then(function(r){
+    if (btn) btn.disabled = false;
+    if (!r.ok){ throw new Error(apiErrorMessage(r)); }
+    var newId = (r.data && (r.data.task_id || r.data.id)) ? String(r.data.task_id || r.data.id) : null;
+    if (!newId){
+      taskStatusEl.textContent = "Fork succeeded but response had no task_id — polling not started.";
+      log("POST /fork succeeded but no task_id in response.", "warn");
+      return;
+    }
+    log("Forked " + id + " -> " + newId, "ok");
+    startPolling(newId);
+    refreshRecent();
+  }).catch(function(err){
+    if (btn) btn.disabled = false;
+    taskStatusEl.textContent = "Fork failed: " + errText(err);
+    log("POST /fork failed: " + errText(err), "err");
+  });
+}
+if ($("gate-apply")) $("gate-apply").addEventListener("click", gateApply);
+if ($("gate-fork")) $("gate-fork").addEventListener("click", gateFork);
+if ($("gate-open")) $("gate-open").addEventListener("click", openKyoudaiApp);
+if ($("open-kyoudai")) $("open-kyoudai").addEventListener("click", openKyoudaiApp);
+if ($("open-kyoudai-top")) $("open-kyoudai-top").addEventListener("click", openKyoudaiApp);
+
+/* ---------- activity bar panels + search + gate queue ---------- */
+function showSidePanel(panelId){
+  ["explorer", "search-panel", "gate-panel"].forEach(function(id){
+    var el = $(id);
+    if (el) el.classList.toggle("hidden", id !== panelId);
+  });
+}
+function setActiveAct(name){
+  document.querySelectorAll("#activity-bar .actbtn").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-act") === name);
+  });
+}
+function refreshGateList(){
+  var box = $("gate-list");
+  var badge = $("gate-badge");
+  if (!box) return Promise.resolve();
+  box.textContent = "";
+  var p = document.createElement("p");
+  p.className = "tree-msg";
+  p.textContent = "Loading gate queue\u2026";
+  box.appendChild(p);
+  return fetchJson(DAEMON + "/api/tasks?limit=50", { headers: { "Accept": "application/json" } }, 10000)
+    .then(function(r){
+      if (!r.ok) throw new Error(apiErrorMessage(r));
+      var tasks = (r.data && Array.isArray(r.data.tasks)) ? r.data.tasks : [];
+      var waiting = tasks.filter(function(t){ return t && t.status === "awaiting_gate"; });
+      if (badge){
+        badge.hidden = waiting.length === 0;
+        badge.textContent = String(waiting.length);
+      }
+      box.textContent = "";
+      if (waiting.length === 0){
+        var e = document.createElement("p");
+        e.className = "tree-msg";
+        e.textContent = "No tasks are waiting at the diff gate right now.";
+        box.appendChild(e);
+        return;
+      }
+      waiting.forEach(function(task){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "recent-item";
+        var tid = task.task_id || task.id || "(no id)";
+        var goal = task.goal ? String(task.goal).replace(/\s+/g, " ").slice(0, 80) : "";
+        btn.textContent = tid + " \u00B7 awaiting_gate" + (goal ? " \u2014 " + goal : "");
+        btn.addEventListener("click", function(){
+          setSidebar(true);
+          setActiveAct("agent");
+          if (task.task_id || task.id) startPolling(String(task.task_id || task.id));
+        });
+        box.appendChild(btn);
+      });
+    })
+    .catch(function(err){
+      if (badge) badge.hidden = true;
+      box.textContent = "";
+      var m = document.createElement("p");
+      m.className = "tree-msg";
+      m.textContent = "Gate queue unavailable: " + errText(err) + " — " + daemonPhrase() + ".";
+      box.appendChild(m);
+      log("GET /api/tasks (gate queue) failed: " + errText(err), "err");
+    });
+}
+function handleActivity(name){
+  if (name === "files"){
+    showSidePanel("explorer");
+    setActiveAct("files");
+  } else if (name === "search"){
+    showSidePanel("search-panel");
+    setActiveAct("search");
+    var si = $("search-input");
+    if (si) si.focus();
+  } else if (name === "gate"){
+    showSidePanel("gate-panel");
+    setActiveAct("gate");
+    refreshGateList();
+  } else if (name === "agent"){
+    setActiveAct("agent");
+    summonAgentTerminal();
+  } else if (name === "settings"){
+    setActiveAct("settings");
+    openSettings();
+  }
+}
+document.querySelectorAll("#activity-bar .actbtn").forEach(function(b){
+  b.addEventListener("click", function(){ handleActivity(b.getAttribute("data-act")); });
+});
+function searchViaAgent(){
+  var input = $("search-input");
+  var q = input ? input.value.trim() : "";
+  if (!q){
+    log("Search: query is empty — nothing sent.", "warn");
+    if (input) input.focus();
+    return;
+  }
+  $("goal-input").value = "Search the workspace for: " + q;
+  setSidebar(true);
+  setActiveAct("agent");
+  $("goal-input").focus();
+  document.querySelectorAll("#activity-bar .actbtn").forEach(function(b){
+    if (b.getAttribute("data-act") === "agent") b.classList.add("on");
+  });
+  log("Search handed to Kyoudai agent as a goal (no direct search endpoint wired in IDE).", "ok");
+}
+if ($("search-go")) $("search-go").addEventListener("click", searchViaAgent);
+if ($("search-input")) $("search-input").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); searchViaAgent(); }
+});
+if ($("refresh-gates")) $("refresh-gates").addEventListener("click", refreshGateList);
+
+function refreshRecent(){
+  var box = $("recent-tasks");
+  box.textContent = "";
+  var p = document.createElement("p");
+  p.className = "tree-msg";
+  p.textContent = "Loading recent tasks\u2026";
+  box.appendChild(p);
+  return fetchJson(DAEMON + "/api/tasks", { headers: { "Accept": "application/json" } })
+    .then(function(r){
+      if (!r.ok) throw new Error(apiErrorMessage(r));
+      var tasks = (r.data && Array.isArray(r.data.tasks)) ? r.data.tasks : null;
+      box.textContent = "";
+      if (!tasks){
+        var m = document.createElement("p");
+        m.className = "tree-msg";
+        m.textContent = "GET /api/tasks responded, but no tasks array was found in the body.";
+        box.appendChild(m);
+        log("GET /api/tasks: no tasks array in response.", "warn");
+        return;
+      }
+      if (tasks.length === 0){
+        var e = document.createElement("p");
+        e.className = "tree-msg";
+        e.textContent = "No tasks reported by the daemon.";
+        box.appendChild(e);
+        return;
+      }
+      tasks.slice(0, 8).forEach(function(task){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "recent-item";
+        var tid = task.task_id || task.id || "(no id)";
+        var st = task.status || "(no status)";
+        var goal = task.goal ? String(task.goal).replace(/\s+/g, " ").slice(0, 80) : "";
+        btn.textContent = tid + " \u00B7 " + st + (goal ? " \u2014 " + goal : "");
+        btn.addEventListener("click", function(){
+          if (task.task_id || task.id) startPolling(String(task.task_id || task.id));
+        });
+        box.appendChild(btn);
+      });
+    })
+    .catch(function(err){
+      box.textContent = "";
+      var m = document.createElement("p");
+      m.className = "tree-msg";
+      m.textContent = "Recent tasks unavailable: " + errText(err) + " — " + daemonPhrase() + ".";
+      box.appendChild(m);
+      log("GET /api/tasks failed: " + errText(err), "err");
+    });
+}
+$("refresh-tasks").addEventListener("click", refreshRecent);
+
+/* ---------- terminal panel (daemon PTY sessions) ---------- */
+var termState = {
+  sessions: [],
+  activeId: null,
+  cursor: 0,
+  timer: null,
+  grid: null,
+  errShown: false
+};
+function newTermGrid(){ return { lines: [[]], cx: 0, cy: 0, esc: null, escParams: "", oscEsc: false, fg: null, bg: null, bold: false }; }
+function termBlankCell(){ return { ch: " ", fg: null, bg: null, bold: false }; }
+var TERM_PALETTE = ["#4d4d4d", "#ff6b6b", "#69db7c", "#ffd43b", "#74c0fc", "#d0bfff", "#66d9e8", "#dee2e6"];
+var TERM_PALETTE_BRIGHT = ["#868e96", "#ffa8a8", "#b2f2bb", "#ffe066", "#a5d8ff", "#e5dbff", "#99e9f2", "#ffffff"];
+function term256Color(n){
+  if (n < 8) return TERM_PALETTE[n];
+  if (n < 16) return TERM_PALETTE_BRIGHT[n - 8];
+  if (n >= 232){ var v = 8 + (n - 232) * 10; return "rgb(" + v + "," + v + "," + v + ")"; }
+  var levels = [0, 95, 135, 175, 215, 255];
+  var m = n - 16;
+  return "rgb(" + levels[Math.floor(m / 36)] + "," + levels[Math.floor((m % 36) / 6)] + "," + levels[m % 6] + ")";
+}
+function termGridEnsure(g){
+  while (g.lines.length <= g.cy) g.lines.push([]);
+}
+function termGridPut(g, ch){
+  termGridEnsure(g);
+  g.lines[g.cy][g.cx] = { ch: ch, fg: g.fg, bg: g.bg, bold: g.bold };
+  g.cx++;
+}
+function termGridCsi(g, params, final){
+  var parts = params.split(";").map(function(p){ return parseInt(p, 10); });
+  var n = (parts.length && parts[0] > 0) ? parts[0] : 1;
+  if (final === "A"){ g.cy = Math.max(0, g.cy - n); }
+  else if (final === "B"){ g.cy += n; termGridEnsure(g); }
+  else if (final === "C"){ g.cx += n; }
+  else if (final === "D"){ g.cx = Math.max(0, g.cx - n); }
+  else if (final === "G"){ g.cx = Math.max(0, (parts[0] > 0 ? parts[0] : 1) - 1); }
+  else if (final === "H" || final === "f"){
+    g.cy = Math.max(0, (parts.length > 0 && parts[0] > 0 ? parts[0] : 1) - 1);
+    g.cx = Math.max(0, (parts.length > 1 && parts[1] > 0 ? parts[1] : 1) - 1);
+    termGridEnsure(g);
+  } else if (final === "J"){
+    var mode = parts.length && !isNaN(parts[0]) ? parts[0] : 0;
+    if (mode === 2 || mode === 3){ g.lines = [[]]; g.cx = 0; g.cy = 0; }
+    else if (mode === 0){ termGridEnsure(g); g.lines[g.cy].length = g.cx; g.lines.length = g.cy + 1; }
+    else if (mode === 1){ for (var i = 0; i < g.cy; i++) g.lines[i] = []; termGridEnsure(g); for (var j = 0; j <= g.cx && j < g.lines[g.cy].length; j++) g.lines[g.cy][j] = termBlankCell(); }
+  } else if (final === "K"){
+    termGridEnsure(g);
+    var kmode = parts.length && !isNaN(parts[0]) ? parts[0] : 0;
+    if (kmode === 0) g.lines[g.cy].length = g.cx;
+    else if (kmode === 1){ for (var k2 = 0; k2 <= g.cx && k2 < g.lines[g.cy].length; k2++) g.lines[g.cy][k2] = termBlankCell(); }
+    else if (kmode === 2) g.lines[g.cy] = [];
+  }
+  else if (final === "m"){
+    var codes = (params === "" ? [0] : params.split(";").map(function(p){ return p === "" ? 0 : parseInt(p, 10); }));
+    for (var ci = 0; ci < codes.length; ci++){
+      var code = codes[ci];
+      if (isNaN(code)) continue;
+      if (code === 0){ g.fg = null; g.bg = null; g.bold = false; }
+      else if (code === 1){ g.bold = true; }
+      else if (code === 22){ g.bold = false; }
+      else if (code >= 30 && code <= 37){ g.fg = TERM_PALETTE[code - 30]; }
+      else if (code === 39){ g.fg = null; }
+      else if (code >= 90 && code <= 97){ g.fg = TERM_PALETTE_BRIGHT[code - 90]; }
+      else if (code >= 40 && code <= 47){ g.bg = TERM_PALETTE[code - 40]; }
+      else if (code === 49){ g.bg = null; }
+      else if (code >= 100 && code <= 107){ g.bg = TERM_PALETTE_BRIGHT[code - 100]; }
+      else if (code === 38 || code === 48){
+        var isFg = code === 38;
+        var next = codes[ci + 1];
+        if (next === 5 && ci + 2 < codes.length){
+          var c8 = term256Color(Math.max(0, Math.min(255, codes[ci + 2])));
+          if (isFg) g.fg = c8; else g.bg = c8;
+          ci += 2;
+        } else if (next === 2 && ci + 4 < codes.length){
+          var crgb = "rgb(" + Math.max(0, Math.min(255, codes[ci + 2])) + "," +
+                     Math.max(0, Math.min(255, codes[ci + 3])) + "," +
+                     Math.max(0, Math.min(255, codes[ci + 4])) + ")";
+          if (isFg) g.fg = crgb; else g.bg = crgb;
+          ci += 4;
+        }
+      }
+    }
+  }
+  /* All other CSI (modes, alt-screen switches): consumed, ignored. */
+}
+function termGridFeed(g, text){
+  for (var i = 0; i < text.length; i++){
+    var ch = text[i];
+    var code = ch.charCodeAt(0);
+    if (g.esc === "csi"){
+      if (code >= 64 && code <= 126){ termGridCsi(g, g.escParams, ch); g.esc = null; g.escParams = ""; }
+      else g.escParams += ch;
+      continue;
+    }
+    if (g.esc === "osc"){
+      if (g.oscEsc && ch === "\\"){ g.esc = null; g.oscEsc = false; }
+      else if (ch === "\x07"){ g.esc = null; }
+      else g.oscEsc = (ch === "\x1b");
+      continue;
+    }
+    if (g.esc === "esc"){
+      if (ch === "["){ g.esc = "csi"; g.escParams = ""; }
+      else if (ch === "]"){ g.esc = "osc"; g.oscEsc = false; }
+      else g.esc = null;
+      continue;
+    }
+    if (ch === "\x1b"){ g.esc = "esc"; continue; }
+    if (ch === "\n"){ g.cy++; g.cx = 0; termGridEnsure(g); }
+    else if (ch === "\r"){ g.cx = 0; }
+    else if (ch === "\b"){ g.cx = Math.max(0, g.cx - 1); }
+    else if (ch === "\t"){ var spaces = 8 - (g.cx % 8); for (var s = 0; s < spaces; s++) termGridPut(g, " "); }
+    else if (code >= 32 && code !== 127){ termGridPut(g, ch); }
+  }
+  if (g.lines.length > 1000){
+    var drop = 200;
+    g.lines.splice(0, drop);
+    g.cy = Math.max(0, g.cy - drop);
+  }
+}
+function termEscapeHtml(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function termCellStyle(cell){
+  var parts = [];
+  if (cell.fg) parts.push("color:" + cell.fg);
+  if (cell.bg) parts.push("background:" + cell.bg);
+  if (cell.bold) parts.push("font-weight:700");
+  return parts.length ? parts.join(";") : null;
+}
+function termRenderScreen(){
+  var screen = $("term-screen");
+  if (!screen || !termState.grid) return;
+  var g = termState.grid;
+  termGridEnsure(g);
+  var nearBottom = (screen.scrollHeight - screen.scrollTop - screen.clientHeight) < 120;
+  var html = g.lines.map(function(line, y){
+    var total = line.length;
+    if (y === g.cy) total = Math.max(total, g.cx + 1);
+    var out = "";
+    var runStyle = null;
+    for (var x = 0; x < total; x++){
+      var cell = line[x] || termBlankCell();
+      if (y === g.cy && x === g.cx){
+        if (runStyle){ out += "</span>"; runStyle = null; }
+        out += '<span class="term-cursor">' + termEscapeHtml(cell.ch) + "</span>";
+        continue;
+      }
+      var style = termCellStyle(cell);
+      if (style !== runStyle){
+        if (runStyle) out += "</span>";
+        if (style) out += '<span style="' + style + '">';
+        runStyle = style;
+      }
+      out += termEscapeHtml(cell.ch);
+    }
+    if (runStyle) out += "</span>";
+    return out;
+  }).join("\n");
+  screen.innerHTML = html;
+  if (nearBottom) screen.scrollTop = screen.scrollHeight;
+}
+function showPanelTab(term){
+  var panel = $("output-panel");
+  var outLog = $("output-log");
+  var termView = $("terminal-view");
+  var tabOut = $("panel-tab-output");
+  var tabTerm = $("panel-tab-terminal");
+  if (panel) panel.classList.toggle("term-open", term);
+  if (outLog) outLog.classList.toggle("hidden", term);
+  if (termView) termView.classList.toggle("hidden", !term);
+  if (tabOut) tabOut.classList.toggle("on", !term);
+  if (tabTerm) tabTerm.classList.toggle("on", term);
+  if (term){ termSendResize(); termPollOnce(); }
+}
+function termActiveSession(){
+  for (var i = 0; i < termState.sessions.length; i++)
+    if (termState.sessions[i].id === termState.activeId) return termState.sessions[i];
+  return null;
+}
+function termRenderChips(){
+  var box = $("term-chips");
+  if (!box) return;
+  box.textContent = "";
+  if (!termState.sessions.length){
+    var hint = document.createElement("span");
+    hint.className = "side-note";
+    hint.textContent = "No terminal yet — click + Shell or an agent above.";
+    box.appendChild(hint);
+    return;
+  }
+  termState.sessions.forEach(function(sess){
+    var chip = document.createElement("div");
+    chip.className = "term-chip" + (sess.id === termState.activeId ? " on" : "");
+    chip.title = sess.command + " · " + sess.cwd;
+    var dot = document.createElement("span");
+    dot.className = "cdot " + (sess.alive ? "ok" : "err");
+    dot.textContent = sess.alive ? "\u25CF" : "\u25CB";
+    var lab = document.createElement("span");
+    lab.textContent = sess.label + " · " + sess.id;
+    var kill = document.createElement("button");
+    kill.type = "button";
+    kill.className = "term-kill";
+    kill.textContent = "\u00D7";
+    kill.title = "Kill this terminal";
+    kill.setAttribute("aria-label", "Kill terminal " + sess.id);
+    kill.addEventListener("click", function(e){ e.stopPropagation(); killTerminal(sess.id); });
+    chip.appendChild(dot);
+    chip.appendChild(lab);
+    chip.appendChild(kill);
+    chip.addEventListener("click", function(){ selectTerminal(sess.id); });
+    box.appendChild(chip);
+  });
+}
+function termStopPolling(){
+  if (termState.timer !== null){ clearInterval(termState.timer); termState.timer = null; }
+}
+function termStartPolling(){
+  termStopPolling();
+  termState.timer = setInterval(termPollOnce, 150);
+}
+function selectTerminal(id){
+  termState.activeId = id;
+  termState.cursor = 0;
+  termState.grid = newTermGrid();
+  termState.errShown = false;
+  var screen = $("term-screen");
+  if (screen) screen.textContent = "";
+  var sess = termActiveSession();
+  var prompt = $("term-prompt");
+  if (prompt) prompt.textContent = sess ? (sess.label + " $") : "$";
+  termRenderChips();
+  termStartPolling();
+  termPollOnce();
+  termSendResize();
+}
+function termPollOnce(){
+  var id = termState.activeId;
+  if (!id) return;
+  fetchJson(DAEMON + "/api/terminal/sessions/" + encodeURIComponent(id) + "?cursor=" + termState.cursor,
+            { headers: { "Accept": "application/json" } }, 6000)
+    .then(function(r){
+      if (!r.ok){
+        if (r.status === 404){
+          termStopPolling();
+          log("Terminal session " + id + " is gone (closed).", "warn");
+          termState.sessions = termState.sessions.filter(function(s){ return s.id !== id; });
+          termState.activeId = null;
+          termRenderChips();
+        } else if (!termState.errShown){
+          termState.errShown = true;
+          log("Terminal poll failed: " + apiErrorMessage(r), "err");
+        }
+        return;
+      }
+      termState.errShown = false;
+      var data = r.data || {};
+      if (data.reset){ termState.grid = newTermGrid(); }
+      if (data.output) termGridFeed(termState.grid, data.output);
+      if (typeof data.cursor === "number") termState.cursor = data.cursor;
+      termRenderScreen();
+      var sess = termActiveSession();
+      if (sess && sess.alive && !data.alive){
+        sess.alive = false;
+        sess.exit_code = data.exit_code;
+        termGridFeed(termState.grid, "\n[process exited" + (data.exit_code !== null && typeof data.exit_code !== "undefined" ? " code " + data.exit_code : "") + "]\n");
+        termRenderScreen();
+        termStopPolling();
+        log("Terminal session " + id + " (" + sess.label + ") exited" +
+            (data.exit_code !== null && typeof data.exit_code !== "undefined" ? " with code " + data.exit_code : "") + ".", "warn");
+      }
+      termRenderChips();
+    })
+    .catch(function(err){
+      if (!termState.errShown){
+        termState.errShown = true;
+        log("Terminal poll failed: " + errText(err) + " — daemon unreachable at " + DAEMON + ".", "err");
+      }
+    });
+}
+function termCharMetrics(screen){
+  var canvas = termCharMetrics._canvas || (termCharMetrics._canvas = document.createElement("canvas"));
+  var ctx = canvas.getContext("2d");
+  var font = "12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+  ctx.font = font;
+  var charW = ctx.measureText("MMMMMMMMMM").width / 10 || 7.2;
+  var lineH = parseFloat(window.getComputedStyle(screen).lineHeight) || 17.4;
+  return { charW: charW, lineH: lineH };
+}
+function termSendResize(){
+  var id = termState.activeId;
+  var screen = $("term-screen");
+  if (!id || !screen || screen.clientWidth === 0) return;
+  var m = termCharMetrics(screen);
+  var cols = Math.max(10, Math.min(300, Math.floor((screen.clientWidth - 20) / m.charW) || 100));
+  var rows = Math.max(3, Math.min(100, Math.floor(((screen.clientHeight || 180) - 20) / m.lineH) || 30));
+  fetchJson(DAEMON + "/api/terminal/sessions/" + encodeURIComponent(id) + "/resize", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ cols: cols, rows: rows })
+  }, 4000).catch(function(){ /* resize is best-effort */ });
+}
+function termSendInput(text){
+  var id = termState.activeId;
+  if (!id){ log("Terminal: no active session to send input to.", "warn"); return; }
+  fetchJson(DAEMON + "/api/terminal/sessions/" + encodeURIComponent(id) + "/input", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ data: text })
+  }, 6000).then(function(r){
+    if (!r.ok) log("Terminal input failed: " + apiErrorMessage(r), "err");
+    else termPollOnce();
+  }).catch(function(err){
+    log("Terminal input failed: " + errText(err), "err");
+  });
+}
+function termRefreshSessions(){
+  return fetchJson(DAEMON + "/api/terminal/sessions", { headers: { "Accept": "application/json" } }, 6000)
+    .then(function(r){
+      if (!r.ok) throw new Error(apiErrorMessage(r));
+      termState.sessions = (r.data && Array.isArray(r.data.sessions)) ? r.data.sessions : [];
+      if (!termActiveSession() && termState.sessions.length) termState.activeId = termState.sessions[0].id;
+      termRenderChips();
+      return termState.sessions;
+    })
+    .catch(function(err){
+      log("GET /api/terminal/sessions failed: " + errText(err) + " (terminal API needs a restarted daemon).", "err");
+      return [];
+    });
+}
+function spawnTerminal(kind){
+  var cwd = workspaceInput.value.trim() || undefined;
+  log("Spawning terminal (" + kind + ")" + (cwd ? " in " + cwd : "") + "\u2026");
+  return fetchJson(DAEMON + "/api/terminal/sessions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(cwd ? { kind: kind, cwd: cwd } : { kind: kind })
+  }, 8000).then(function(r){
+    if (!r.ok){
+      log("Terminal spawn failed (" + kind + "): " + apiErrorMessage(r), "err");
+      return null;
+    }
+    var info = r.data || {};
+    termState.sessions = termState.sessions.filter(function(s){ return s.id !== info.id; });
+    termState.sessions.push(info);
+    selectTerminal(info.id);
+    log("Terminal spawned: " + (info.label || kind) + " (" + info.id + ") in " + (info.cwd || ""), "ok");
+    var input = $("term-input");
+    if (input) input.focus();
+    return info;
+  }).catch(function(err){
+    log("Terminal spawn failed: " + errText(err) + " — daemon unreachable (terminal API needs a restarted daemon).", "err");
+    return null;
+  });
+}
+function killTerminal(id){
+  if (!id) return;
+  return fetchJson(DAEMON + "/api/terminal/sessions/" + encodeURIComponent(id) + "/kill", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({})
+  }, 8000).then(function(r){
+    termState.sessions = termState.sessions.filter(function(s){ return s.id !== id; });
+    if (termState.activeId === id){
+      termState.activeId = null;
+      termStopPolling();
+      termState.grid = newTermGrid();
+      var screen = $("term-screen");
+      if (screen) screen.textContent = "[terminal closed]";
+    }
+    termRenderChips();
+    log("Terminal " + id + " killed" + (r.ok ? "." : ": " + apiErrorMessage(r)), r.ok ? "ok" : "warn");
+  }).catch(function(err){
+    log("Terminal kill failed: " + errText(err), "err");
+  });
+}
+function summonAgentTerminal(kind){
+  showPanelTab(true);
+  setActiveAct("agent");
+  var input = $("term-input");
+  if (kind){
+    spawnTerminal(kind);
+    return;
+  }
+  termRefreshSessions().then(function(sessions){
+    var shell = null;
+    for (var i = 0; i < sessions.length; i++)
+      if (sessions[i].kind === "shell" && sessions[i].alive && !shell) shell = sessions[i];
+    if (shell){
+      if (shell.id !== termState.activeId) selectTerminal(shell.id);
+      else { termStartPolling(); termPollOnce(); }
+      if (input) input.focus();
+      return;
+    }
+    spawnTerminal("shell");
+  });
+}
+function termRefreshAgents(){
+  var box = $("term-agents");
+  if (!box) return;
+  fetchJson(DAEMON + "/api/terminal/agents", { headers: { "Accept": "application/json" } }, 6000)
+    .then(function(r){
+      if (!r.ok) throw new Error(apiErrorMessage(r));
+      var agents = (r.data && Array.isArray(r.data.agents)) ? r.data.agents : [];
+      box.textContent = "";
+      agents.forEach(function(a){
+        if (!a || !a.available || a.id === "shell") return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = a.label;
+        btn.title = "Summon " + a.label + " in a new terminal (" + (a.path || a.program || a.id) + ")";
+        btn.addEventListener("click", function(){ summonAgentTerminal(a.id); });
+        box.appendChild(btn);
+      });
+      if (!box.childNodes.length){
+        var none = document.createElement("span");
+        none.className = "faint";
+        none.textContent = "no agent CLIs found on PATH";
+        box.appendChild(none);
+      }
+    })
+    .catch(function(err){
+      box.textContent = "";
+      var m = document.createElement("span");
+      m.className = "faint";
+      m.textContent = "agents unavailable";
+      box.appendChild(m);
+      log("GET /api/terminal/agents failed: " + errText(err) + " (needs restarted daemon).", "warn");
+    });
+}
+if ($("panel-tab-output")) $("panel-tab-output").addEventListener("click", function(){ showPanelTab(false); });
+if ($("panel-tab-terminal")) $("panel-tab-terminal").addEventListener("click", function(){
+  showPanelTab(true);
+  if (termState.sessions.length){
+    if (termState.activeId) termStartPolling();
+    termPollOnce();
+    var ti = $("term-input");
+    if (ti) ti.focus({ preventScroll: true });
+  } else {
+    summonAgentTerminal();
+  }
+});
+if ($("term-new-shell")) $("term-new-shell").addEventListener("click", function(){ summonAgentTerminal("shell"); });
+if ($("summon-terminal")) $("summon-terminal").addEventListener("click", function(){ summonAgentTerminal(); });
+if ($("term-ctrlc")) $("term-ctrlc").addEventListener("click", function(){ termSendInput("\x03"); });
+if ($("term-kill")) $("term-kill").addEventListener("click", function(){ killTerminal(termState.activeId); });
+if ($("term-clear")) $("term-clear").addEventListener("click", function(){
+  termState.grid = newTermGrid();
+  termRenderScreen();
+});
+function termFocusInput(){
+  var ti = $("term-input");
+  if (ti) ti.focus({ preventScroll: true });
+}
+function termKeydown(e){
+  if (!termState.activeId) return;
+  /* Ctrl+letter -> control codes; Ctrl+C with a selection copies instead. */
+  if (e.ctrlKey && !e.altKey && !e.metaKey){
+    var lk = (e.key || "").toLowerCase();
+    if (lk === "s") return; /* IDE Ctrl+S guard (document handler) wins */
+    if (lk === "c" && window.getSelection && String(window.getSelection()).length) return;
+    if (e.key && e.key.length === 1){
+      var cc = e.key.toUpperCase().charCodeAt(0);
+      if (cc >= 64 && cc <= 95){
+        e.preventDefault();
+        e.stopPropagation();
+        termSendInput(String.fromCharCode(cc - 64));
+      }
+    }
+    return;
+  }
+  if (e.metaKey || e.altKey) return;
+  var seq = null;
+  if (e.key === "Enter") seq = "\r";
+  else if (e.key === "Backspace") seq = "\x7f";
+  else if (e.key === "Tab") seq = "\t";
+  else if (e.key === "Escape") seq = "\x1b";
+  else if (e.key === "ArrowUp") seq = "\x1b[A";
+  else if (e.key === "ArrowDown") seq = "\x1b[B";
+  else if (e.key === "ArrowRight") seq = "\x1b[C";
+  else if (e.key === "ArrowLeft") seq = "\x1b[D";
+  else if (e.key === "Home") seq = "\x1b[H";
+  else if (e.key === "End") seq = "\x1b[F";
+  else if (e.key === "Delete") seq = "\x1b[3~";
+  else if (e.key === "Insert") seq = "\x1b[2~";
+  else if (e.key === "PageUp") seq = "\x1b[5~";
+  else if (e.key === "PageDown") seq = "\x1b[6~";
+  else if (e.key && e.key.length === 1) seq = e.key;
+  if (seq !== null){
+    e.preventDefault();
+    e.stopPropagation();
+    var inp = $("term-input");
+    if (inp) inp.value = "";
+    termSendInput(seq);
+  }
+}
+if ($("term-input")){
+  $("term-input").addEventListener("keydown", termKeydown);
+  $("term-input").addEventListener("focus", function(){
+    var s = $("term-screen");
+    if (s) s.classList.add("term-focused");
+  });
+  $("term-input").addEventListener("blur", function(){
+    var s = $("term-screen");
+    if (s) s.classList.remove("term-focused");
+  });
+  $("term-input").addEventListener("paste", function(e){
+    e.preventDefault();
+    var cd = e.clipboardData || window.clipboardData;
+    var text = cd ? cd.getData("text") : "";
+    if (text) termSendInput(text);
+  });
+}
+if ($("term-screen")){
+  $("term-screen").addEventListener("click", termFocusInput);
+  $("term-screen").addEventListener("keydown", termKeydown);
+}
+var termResizeTimer = null;
+window.addEventListener("resize", function(){
+  if (termResizeTimer) clearTimeout(termResizeTimer);
+  termResizeTimer = setTimeout(termSendResize, 250);
+});
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown", function(e){
+  var key = (e.key || "").toLowerCase();
+  /* Ctrl+S: never a silent browser save/download in this scaffold. */
+  if (e.ctrlKey && !e.altKey && (key === "s" || e.code === "KeyS")){
+    e.preventDefault();
+    var notice = "save via agent/diff gate \u2014 direct write disabled in scaffold";
+    setSaveState(notice, true);
+    log("Ctrl+S: " + notice + ".", "warn");
+    return;
+  }
+  /* Ctrl+Alt+A: toggle the agent sidebar. e.code covers layouts where Alt alters e.key. */
+  if (e.ctrlKey && e.altKey && (key === "a" || e.code === "KeyA")){
+    e.preventDefault();
+    toggleSidebar();
+  }
+});
+
+/* ---------- startup ---------- */
+applySettings(false);
+wireSettings();
+setDaemon("probing", null);
+refreshFileStatus();
+refreshGateList();
+termRefreshAgents();
+termRefreshSessions();
+treeMessage("Not opened yet. Probing daemon\u2026");
+log("Tinsel IDE loaded. Daemon: " + DAEMON + " (settings applied).");
+probeHealthz().then(function(connected){
+  if (connected){
+    explorerHintEl.textContent = "Daemon connected. Choose Open to request a file listing.";
+    treeMessage("Not opened yet.\nEnter a workspace path and choose Open.\n" + daemonPhrase() + ".");
+    log("Daemon connected" + (state.daemonVersion ? " (v" + state.daemonVersion + ")" : "") + ".", "ok");
+  } else {
+    explorerHintEl.textContent = "Daemon unreachable. " + DAEMON + " did not answer /healthz.";
+    treeMessage("Daemon unreachable — " + DAEMON + "/healthz did not answer.\nStart the Kyoudai daemon, enter a workspace path, and choose Open to retry.\nNo files are shown, and none are fabricated.");
+  }
+  return probeDoctor();
+});
+/* Keep the status-bar daemon state honest if the daemon drops/returns. */
+setInterval(function(){ probeHealthz(); }, 15000);
+</script>
+</body>
+</html>

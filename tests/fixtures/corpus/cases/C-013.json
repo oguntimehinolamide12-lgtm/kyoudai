@@ -1,0 +1,38 @@
+{
+ "case_id": "C-013",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbea4a07fffenRS7L803RkXr9V",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "You are a subagent spawned by another session.\nIn the working directory /tmp/opencode/run2-glm, search the src/ director",
+ "prompt": "You are a subagent spawned by another session.\nIn the working directory /tmp/opencode/run2-glm, search the src/ directory (and recursively all files under src/) for every call site of add(). Report each call site with file path and line number, quoting the surrounding code. Thoroughness: very thorough. Also list the files in src/. Do not read any .env or secret files, and do not inspect config files.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are a subagent spawned by another session.\nIn the working directory /tmp/opencode/run2-glm, search the src/ directory (and recursively all files under src/) for every call site of add(). Report each call site with file path and line number, quoting the surrounding code. Thoroughness: very thorough. Also list the files in src/. Do not read any .env or secret files, and do not inspect config files."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "run2-glm",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "shell",
+   "grep",
+   "read",
+   "read",
+   "grep",
+   "shell",
+   "shell",
+   "grep",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

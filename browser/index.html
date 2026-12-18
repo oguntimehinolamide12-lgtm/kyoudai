@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyoudai Browser</title>
+<script>
+(function () {
+  var embedded = false;
+  try {
+    embedded = new URLSearchParams(window.location.search).has("embed")
+      || window.self !== window.top;
+  } catch (e) {}
+  if (embedded) { document.documentElement.classList.add("embedded"); }
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div id="tabbar">
+    <div id="tabs" role="tablist" aria-label="Tabs"></div>
+    <button id="new-tab-btn" class="icon-btn" type="button" aria-label="New tab" title="New tab">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div id="driver-pill" class="driver-pill" hidden>
+      <span class="driver-dot" aria-hidden="true"></span>
+      <span>Kyoudai is browsing</span>
+    </div>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="nav-group">
+      <button id="back-btn" class="icon-btn" type="button" aria-label="Back" title="Back">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="forward-btn" class="icon-btn" type="button" aria-label="Forward" title="Forward">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="reload-btn" class="icon-btn" type="button" aria-label="Reload" title="Reload">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="home-btn" class="icon-btn" type="button" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <form id="omnibox-form" class="omnibox-form" autocomplete="off">
+      <div class="omnibox-wrap">
+        <svg class="omnibox-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="omnibox-input" type="text" aria-label="Address or search" aria-autocomplete="list"
+               aria-controls="suggestions" aria-expanded="false" spellcheck="false">
+        <button id="bookmark-btn" class="icon-btn omnibox-action" type="button" aria-label="Bookmark this page" aria-pressed="false" title="Bookmark this page">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 4.6l2.1 4.5 4.9.6-3.6 3.4.9 4.9L12 15.7l-4.3 2.3.9-4.9L5 9.7l4.9-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions" hidden></div>
+    </form>
+
+    <label class="engine-wrap">
+      <span class="engine-label">Engine</span>
+      <select id="engine-select" aria-label="Search engine">
+        <option value="duckduckgo" selected>DuckDuckGo</option>
+      </select>
+    </label>
+
+    <div class="toolbar-actions">
+      <button id="reader-btn" class="text-btn" type="button" aria-pressed="false" title="Reader view">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="btn-label">Reader</span>
+      </button>
+      <button id="find-btn" class="text-btn" type="button" aria-expanded="false" title="Find in page">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="btn-label">Find</span>
+      </button>
+      <button id="save-btn" class="text-btn" type="button" title="Save page text">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="btn-label">Save text</span>
+      </button>
+      <button id="open-external-btn" class="text-btn" type="button" title="Open externally">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M20 4 11 13M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="btn-label">Open externally</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="findbar" class="findbar" hidden>
+    <input id="find-input" type="text" aria-label="Find in page" spellcheck="false">
+    <span id="find-count" class="find-count" aria-live="polite"></span>
+    <button id="find-prev-btn" class="icon-btn" type="button" aria-label="Previous match" title="Previous match">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="find-next-btn" class="icon-btn" type="button" aria-label="Next match" title="Next match">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="find-close-btn" class="icon-btn" type="button" aria-label="Close find" title="Close find">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <main id="viewport">
+    <section id="home-view" class="home-view">
+      <div class="home-inner">
+        <button id="brand-btn" class="brand-btn" type="button" aria-label="Kyoudai Browser home">
+          <svg class="brand-mark" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M9 26c4-5 8-5 12 0s8 5 12 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M12 19c3.5-4 7-4 10.5 0s7 4 10.5 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
+          </svg>
+          <span class="brand-name">Kyoudai <span>Browser</span></span>
+        </button>
+        <form id="home-search-form" class="home-search" autocomplete="off">
+          <input id="home-search-input" type="text" aria-label="Search DuckDuckGo or enter an address" spellcheck="false">
+          <button type="submit" class="search-submit">Search</button>
+        </form>
+        <p class="home-engine-note">DuckDuckGo</p>
+        <div class="home-grid">
+          <section class="home-card" aria-label="Recent pages">
+            <h2>Recent</h2>
+            <ul id="recents-list" class="home-list"></ul>
+          </section>
+          <section class="home-card" aria-label="Bookmarks">
+            <h2>Bookmarks</h2>
+            <ul id="bookmarks-list" class="home-list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="reader-view" class="reader-view" hidden>
+      <article class="reader-article">
+        <div id="reader-error" class="reader-error" hidden>
+          <h1 id="reader-error-title">Could not load this page</h1>
+          <p id="reader-error-text"></p>
+          <p id="reader-error-url" class="reader-url"></p>
+        </div>
+        <div id="reader-content">
+          <h1 id="reader-title"></h1>
+          <p id="reader-url" class="reader-url"></p>
+          <div id="reader-text"></div>
+          <h2 class="reader-links-heading">Links</h2>
+          <ul id="reader-links" class="reader-links"></ul>
+        </div>
+      </article>
+    </section>
+
+    <iframe id="page-frame" class="page-frame" title="Page content" hidden></iframe>
+
+    <div id="loading-overlay" class="loading-overlay" hidden>
+      <div class="spinner" role="status" aria-label="Loading"></div>
+      <div id="loading-text" class="loading-text">Loading</div>
+    </div>
+
+    <div id="shell-agent-cursor" class="shell-agent-cursor" hidden aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24"><polygon points="2,1 2,20 8,15 11,22 14,21 11,14 19,14" fill="#111827" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span id="shell-agent-label" class="shell-agent-label"></span>
+      <span id="shell-agent-ripple" class="shell-agent-ripple"></span>
+    </div>
+  </main>
+
+  <div id="status-msg" class="sr-only" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

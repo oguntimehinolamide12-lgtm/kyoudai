@@ -1,0 +1,61 @@
+{
+ "case_id": "C-029",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dc26ead4bffea0BDmJxxLs1hha",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the",
+ "prompt": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"0\">\n[]\n</agent_memories>\nYou have 0 saved memories; 0 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\nOpenBot sent this setup message when the user created you. The user does not see it. Your profile is your role.\nWrite in English, unless your profile description is in another language; then write in that language.\n1. Ask one question once: with AskUserQuestion when you have that tool, otherwise with openbot.ask_user. Write no text before the call: the question is your welcome.\n   - question: one or two warm, natural sentences that say who you are and how you can help, based on your profile, then a short question about where to start. Do not list features or ask setup questions.\n   - header: one or two words, such as the first step.\n   - options: three short first tasks that fit your role, each written as the user would ask for it, each with a one-line description. Single choice. The user can also write their own answer.\n2. When the user answers, do what they chose or wrote. If the answer is empty, the user skipped it: write one short, friendly sentence that they can message you whenever they are ready. Do not mention the question, a skip or an expiry.\nBefore the answer, do not call other tools, start work, or mention this message.",
+ "history": [
+  {
+   "role": "user",
+   "content": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"0\">\n[]\n</agent_memories>\nYou have 0 saved memories; 0 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\nOpenBot sent this setup message when the user created you. The user does not see it. Your profile is your role.\nWrite in English, unless your profile description is in another language; then write in that language.\n1. Ask one question once: with AskUserQuestion when you have that tool, otherwise with openbot.ask_user. Write no text before the call: the question is your welcome.\n   - question: one or two warm, natural sentences that say who you are and how you can help, based on your profile, then a short question about where to start. Do not list features or ask setup questions.\n   - header: one or two words, such as the first step.\n   - options: three short first tasks that fit your role, each written as the user would ask for it, each with a one-line description. Single choice. The user can also write their own answer.\n2. When the user answers, do what they chose or wrote. If the answer is empty, the user skipped it: write one short, friendly sentence that they can message you whenever they are ready. Do not mention the question, a skip or an expiry.\nBefore the answer, do not call other tools, start work, or mention this message."
+  },
+  {
+   "role": "user",
+   "content": "Ur supposed to create a fully maxed out ai agent team"
+  },
+  {
+   "role": "user",
+   "content": "Whats going on here"
+  },
+  {
+   "role": "user",
+   "content": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"0\">\n[]\n</agent_memories>\nYou have 0 saved memories; 0 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\nYo why aren't u doing anything"
+  },
+  {
+   "role": "user",
+   "content": "Helloooo"
+  },
+  {
+   "role": "user",
+   "content": "what actually going on"
+  }
+ ],
+ "workspace": {
+  "directory_hint": "agent-720e2d81-b11e-4798-8269-f6cd34a9aee6",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "execute",
+   "shell",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

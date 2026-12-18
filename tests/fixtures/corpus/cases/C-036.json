@@ -1,0 +1,62 @@
+{
+ "case_id": "C-036",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dc84aa3afffeUQB2wXwECnvNR0",
+  "redactions": {
+   "secrets": 0,
+   "paths": 2
+  }
+ },
+ "title": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the",
+ "prompt": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"1\">\n[{\"id\":\"8ecbbf24-09b0-456e-adae-befd077b6f0a\",\"text\":\"Label: Standing skill approval. The user pre-approves all future skill picks that pass Gatekeeper vetting; do not ask for per-pick sign-off. Keep vetting (license, safety, installability) as the mistake-prevention step and report high-risk picks in summaries, but never block a vetted pick on approval. Goal: self-running catalog pipeline.\",\"origin\":\"automatic\"}]\n</agent_memories>\nYou have 52 saved memories; 51 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\n<openbot_saved_logins>\nThe user shares saved logins with OpenBot, from 1Password, Bitwarden, Proton Pass, or the OpenBot Vault: before a username, password, or authenticator-app step, and before request_takeover for a signed-out site, call openbot_browser.list_logins for the tab and follow the browser guidance. When a login fits, sign in with it; do not ask the user to type its password.\nIn a routine run, first check saved logins with openbot_browser.list_logins. Use a matching login's username and submit_secret with its loginId for a password or authenticator code. With several logins, use only the account that the task names. When no login fits, the account is unclear, a fill fails, or the page needs a person (email or SMS sign-in code, CAPTCHA, passkey, or a payment confirmation that you cannot complete), report the sign-in requirement; do not call request_takeover or submit_secret without loginId.\n</openbot_saved_logins>\nhi",
+ "history": [
+  {
+   "role": "user",
+   "content": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"1\">\n[{\"id\":\"8ecbbf24-09b0-456e-adae-befd077b6f0a\",\"text\":\"Label: Standing skill approval. The user pre-approves all future skill picks that pass Gatekeeper vetting; do not ask for per-pick sign-off. Keep vetting (license, safety, installability) as the mistake-prevention step and report high-risk picks in summaries, but never block a vetted pick on approval. Goal: self-running catalog pipeline.\",\"origin\":\"automatic\"}]\n</agent_memories>\nYou have 52 saved memories; 51 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\n<openbot_saved_logins>\nThe user shares saved logins with OpenBot, from 1Password, Bitwarden, Proton Pass, or the OpenBot Vault: before a username, password, or authenticator-app step, and before request_takeover for a signed-out site, call openbot_browser.list_logins for the tab and follow the browser guidance. When a login fits, sign in with it; do not ask the user to type its password.\nIn a routine run, first check saved logins with openbot_browser.list_logins. Use a matching login's username and submit_secret with its loginId for a password or authenticator code. With several logins, use only the account that the task names. When no login fits, the account is unclear, a fill fails, or the page needs a person (email or SMS sign-in code, CAPTCHA, passkey, or a payment confirmation that you cannot complete), report the sign-in requirement; do not call request_takeover "
+  },
+  {
+   "role": "user",
+   "content": "i want to train lfm 1.7b and make it my very own ai model that specializes in coding and still runs smoothly on this potato of mine"
+  },
+  {
+   "role": "user",
+   "content": "and were using google colab with the demilade account signed in colab"
+  },
+  {
+   "role": "user",
+   "content": "i said were using the already signed in google colab with the demilade account already sogned in the tab is already open"
+  },
+  {
+   "role": "user",
+   "content": "how do u bring out the models full potential do we use full param sft"
+  },
+  {
+   "role": "user",
+   "content": "and i said demilade account not olamide"
+  }
+ ],
+ "workspace": {
+  "directory_hint": "agent-53f03317-9e71-4fe0-83ad-d179c34d1ad5",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "shell",
+   "websearch",
+   "webfetch",
+   "shell",
+   "shell",
+   "shell",
+   "execute",
+   "webfetch",
+   "execute",
+   "shell",
+   "execute",
+   "execute"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

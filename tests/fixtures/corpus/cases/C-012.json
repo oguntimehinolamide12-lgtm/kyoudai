@@ -1,0 +1,34 @@
+{
+ "case_id": "C-012",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbea52b67ffeg8YjwtugNv10IM",
+  "redactions": {
+   "secrets": 0,
+   "paths": 4
+  }
+ },
+ "title": "You are a subagent spawned by another session.\nExplore the directory $HOME/OpenBot/Agents/agent-0a11962a-1ab2-47f2-bd09-",
+ "prompt": "You are a subagent spawned by another session.\nExplore the directory $HOME/OpenBot/Agents/agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20.\n\nTask: Read the file $HOME/OpenBot/Agents/agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20/src/helper.js and analyze the function named `add` (or the function that adds two values, e.g. `function add(a, b)` or `add(...)` definitions). Determine whether it is correct, paying special attention to negative numbers (i.e., does it correctly handle inputs like -5, -2, 0? does it handle mixed signs?). Cite the actual code lines. Also check for any other add-related definitions in that file. Report: whether add is correct, what the code says, and any issues found (e.g., parsing bugs with negative numbers). Do not modify any files.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are a subagent spawned by another session.\nExplore the directory $HOME/OpenBot/Agents/agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20.\n\nTask: Read the file $HOME/OpenBot/Agents/agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20/src/helper.js and analyze the function named `add` (or the function that adds two values, e.g. `function add(a, b)` or `add(...)` definitions). Determine whether it is correct, paying special attention to negative numbers (i.e., does it correctly handle inputs like -5, -2, 0? does it handle mixed signs?). Cite the actual code lines. Also check for any other add-related definitions in that file. Report: whether add is correct, what the code says, and any issues found (e.g., parsing bugs with negative numbers). Do not modify any files."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "read",
+   "shell",
+   "read",
+   "grep"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

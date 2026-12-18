@@ -1,0 +1,31 @@
+{
+ "case_id": "C-006",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_db104ab1fffe3Mzxs4TCs2tE5b",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "Implement an LRUCache class in Python with methods get(key) returning -1 if absent, and put(key, value). Capacity is pas",
+ "prompt": "Implement an LRUCache class in Python with methods get(key) returning -1 if absent, and put(key, value). Capacity is passed to the constructor. Both operations must be O(1). Reply with only the code, no explanation.",
+ "history": [
+  {
+   "role": "user",
+   "content": "Implement an LRUCache class in Python with methods get(key) returning -1 if absent, and put(key, value). Capacity is passed to the constructor. Both operations must be O(1). Reply with only the code, no explanation."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "opencode",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "write",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

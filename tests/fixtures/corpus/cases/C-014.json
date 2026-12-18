@@ -1,0 +1,34 @@
+{
+ "case_id": "C-014",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbea5c21bffeO3A04k0B7AaIWm",
+  "redactions": {
+   "secrets": 0,
+   "paths": 2
+  }
+ },
+ "title": "You are a subagent spawned by another session.\nExplore the directory $HOME/OpenBot/Agents/agent-0a11962a-1ab2-47f2-bd09-",
+ "prompt": "You are a subagent spawned by another session.\nExplore the directory $HOME/OpenBot/Agents/agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20.\n\nTask: Find every call site of `add(` anywhere in the files under the `src/` directory (recursively). Report each call site as file:line with the exact file path, line number, and a short snippet of the surrounding code so the call can be verified. Search thoroughly - check all files in src/, any nested directories, all file extensions. Also report if there are no matches. Be exhaustive and accurate; do not miss anything.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are a subagent spawned by another session.\nExplore the directory $HOME/OpenBot/Agents/agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20.\n\nTask: Find every call site of `add(` anywhere in the files under the `src/` directory (recursively). Report each call site as file:line with the exact file path, line number, and a short snippet of the surrounding code so the call can be verified. Search thoroughly - check all files in src/, any nested directories, all file extensions. Also report if there are no matches. Be exhaustive and accurate; do not miss anything."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "shell",
+   "glob",
+   "shell",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

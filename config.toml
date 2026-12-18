@@ -1,0 +1,73 @@
+# Kyoudai frozen config v2 — hashed into ledger genesis per task.
+[models]
+provider = "deepaicode2api"
+# Bench 2026-12-09: groq qwen3.8-27b was the fastest reliable lane
+# (parse-ok median ~2.1s, n=8) while DeepAI glm-5.3-flash degraded to
+# 48% parse-ok with frequent RATE_LIMITED/BREAKER_OPEN. Groq leads;
+# DeepAI glm is first fallback (see extra_fallbacks).
+primary = "qwen/qwen3.8-27b"
+fallback = [
+    "deepseek-v4.1-flash", "minimax-m3.1-flash", "claude-haiku-5-5", "muse-ember",
+    "gpt-6-luna", "mimo-2.6-pro", "deepai-cyber", "inkling-2-mini",
+    "glyph-cluster", "qwen-3.8-flash",
+]
+available = [
+    "glm-5.3-flash", "deepseek-v4.1-flash", "minimax-m3.1-flash", "claude-haiku-5-5",
+    "muse-ember", "gpt-6-luna", "mimo-2.6-pro", "deepai-cyber",
+    "inkling-2-mini", "glyph-cluster", "qwen-3.8-flash",
+]
+# Bench 2026-12-09 (retest): FreeLLMAPI claude-opus-4-5 removed — it
+# looped verification reads/bash instead of finalizing (burned 80k
+# budget in B2/B3) and corrupted B3's correct fix with a wrong edit.
+extra_fallbacks = ["codestral-latest", "glm-5.3-flash", "deepseek-ai/DeepSeek-V4-Flash-0731", "auto"]
+native_tools = true
+# Single DeepAI account: racing 2 lanes doubles throttle pressure on the
+# same upstream quota (measured 2026-12-09); sequential chain is the diet.
+race_lanes = 1
+# Measured upstream p90 ~24s, max ~145s: 60-75s lane caps manufactured
+# client-abort 499s. 120s everywhere matches gateway default.
+timeouts_s = { "qwen/qwen3.8-27b" = 120, "glm-5.3-flash" = 120, "deepseek-v4.1-flash" = 120, "minimax-m3.1-flash" = 120, "claude-haiku-5-5" = 120, "muse-ember" = 120, "gpt-6-luna" = 120, "mimo-2.6-pro" = 120, "deepai-cyber" = 120, "inkling-2-mini" = 120, "glyph-cluster" = 120, "qwen-3.8-flash" = 120, "auto" = 120, "codestral-latest" = 120, "deepseek-ai/DeepSeek-V4-Flash-0731" = 120, "claude-opus-4-5" = 120, "claude-sonnet-4-5" = 120, "claude-haiku-4-5" = 120 }
+base_url = "http://127.0.0.1:10087/v1"
+[limits]
+# No step limit (user 2026-12-09): effectively unbounded; token
+# budget + loop detection + repair caps are the real bounds.
+max_steps = 100000
+budget_tokens = 200000
+parallel_tasks = 1
+step_timeout_s = 120
+tool_timeout_s = 30
+
+[sandbox]
+tier = 1
+network = "none"
+
+[judge]
+enabled = true
+model = "qwen/qwen3.8-27b"
+max_reject_rounds = 1
+
+[supervisor]
+enabled = true
+soft_cap_ratio = 0.6
+
+[tiers]
+grant_tier = 1
+
+[privacy]
+enabled = false
+allowed_models = [
+    "glm-5.3-flash", "deepseek-v4.1-flash", "minimax-m3.1-flash", "claude-haiku-5-5",
+    "muse-ember", "gpt-6-luna", "mimo-2.6-pro", "deepai-cyber",
+    "inkling-2-mini", "glyph-cluster", "qwen-3.8-flash",
+]
+
+[doctor]
+browser_url = "http://127.0.0.1:7613"
+
+[desktop]
+geofence_titles = []
+
+[[providers.offline]]
+name = "ollama"
+base_url = "http://127.0.0.1:11434"
+kind = "ollama"

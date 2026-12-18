@@ -1,0 +1,30 @@
+{
+ "case_id": "C-008",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbea1b2d7ffekQnGyk0qABy3HQ",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "You are a subagent spawned by another session.\nYour task: independently verify whether the function add() defined in /tm",
+ "prompt": "You are a subagent spawned by another session.\nYour task: independently verify whether the function add() defined in /tmp/opencode/run2-dahl/src/helper.js is CORRECT.\n\nStep 1: Read src/helper.js (that is the only file you need to read — do NOT read .env files, secrets, or config files, and do not modify anything).\nStep 2: In your report, CITE the ACTUAL CODE of the add() function verbatim (paste the exact source lines).\nStep 3: Analyze correctness, paying special attention to NEGATIVE numbers. Test the logic mentally against cases like add(2, 3), add(-2, 3), add(2, -3), add(-2, -3), add(0, 0), and any edge cases such as large numbers, floats, NaN, Infinity, strings, or missing arguments.\nStep 4: Determine definitively: is add() correct for positive numbers? Is it correct including negative numbers? If anything is WRONG, describe exactly what is wrong and why (cite the code lines that cause the problem).\n\nYour final answer must be a clear verdict (CORRECT or INCORRECT), a statement about negative-number handling specifically, and a precise description of what is wrong (if anything) with evidence from the actual code. Be concise but complete.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are a subagent spawned by another session.\nYour task: independently verify whether the function add() defined in /tmp/opencode/run2-dahl/src/helper.js is CORRECT.\n\nStep 1: Read src/helper.js (that is the only file you need to read — do NOT read .env files, secrets, or config files, and do not modify anything).\nStep 2: In your report, CITE the ACTUAL CODE of the add() function verbatim (paste the exact source lines).\nStep 3: Analyze correctness, paying special attention to NEGATIVE numbers. Test the logic mentally against cases like add(2, 3), add(-2, 3), add(2, -3), add(-2, -3), add(0, 0), and any edge cases such as large numbers, floats, NaN, Infinity, strings, or missing arguments.\nStep 4: Determine definitively: is add() correct for positive numbers? Is it correct including negative numbers? If anything is WRONG, describe exactly what is wrong and why (cite the code lines that cause the problem).\n\nYour final answer must be a clear verdict (CORRECT or INCORRECT), a statement about negative-number handling specifically, and a precise description of what is wrong (if anything) with evidence from the actual code. Be concise but complete."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "run2-dahl",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "read"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

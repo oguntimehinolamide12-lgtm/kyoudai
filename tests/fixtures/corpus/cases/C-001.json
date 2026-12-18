@@ -1,0 +1,42 @@
+{
+ "case_id": "C-001",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dafaae138ffe9p3l8a9UgYCiDi",
+  "redactions": {
+   "secrets": 0,
+   "paths": 2
+  }
+ },
+ "title": "You are a subagent spawned by another session.\nAUTONOMOUS BUILD TRACK — Corpus. Work ONLY in `$HOME/Documents/Default Pr",
+ "prompt": "You are a subagent spawned by another session.\nAUTONOMOUS BUILD TRACK — Corpus. Work ONLY in `$HOME/Documents/Default Project/kyoudai/corpus/` (you own this dir; do not edit harnessd/, tests/, ui/, or anything outside corpus/). Use tools to actually implement and run.\n\nContext: Kyoudai harness skeleton exists at kyoudai/harnessd (ledger, kernel with FakePilot/TagflowPilot, prompt_protocol). Tests pass. A harvester already written at kyoudai/corpus/harvest.py (reads ~/.local/share/opencode/opencode.db read-only, redacts, writes cases/C-*.json + index.jsonl; oracle_kind tool_sequence_superset).\n\nYour deliverables:\n1. Write `corpus/run.py`: offline fake-mode eval runner (default): for each case, extract tool sequence expectation and score a *recorded/simulated* run — since no recorded runs exist yet, fake mode validates case format integrity (parseable prompt, non-empty expect.tool_sequence, redaction counters present) and reports format pass rate. Live mode (`--real --limit N`): optionally runs TagflowPilot via harnessd Kernel on demo workspace for first N cases, scores tool-name subset match, records results honestly (live failures are data, not blockers). Never call network in default mode.\n2. Run harvest.py (timebox ~5 min; DB is 670MB read-only URI, paged queries already written). Fix harvester bugs only within corpus/.\n3. Run fake-mode eval; write corpus/results-H5.json with counts (harvested, format-pass, redaction totals).\n4. Write corpus/README.md stating limitations honestly (no workspace reconstruction, oracle = tool-sequence superset, live mode caps).\n5. Report back: case count, format pass rate, any blockers with exact errors. Do not fabricate numbers — quote actual command outputs.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are a subagent spawned by another session.\nAUTONOMOUS BUILD TRACK — Corpus. Work ONLY in `$HOME/Documents/Default Project/kyoudai/corpus/` (you own this dir; do not edit harnessd/, tests/, ui/, or anything outside corpus/). Use tools to actually implement and run.\n\nContext: Kyoudai harness skeleton exists at kyoudai/harnessd (ledger, kernel with FakePilot/TagflowPilot, prompt_protocol). Tests pass. A harvester already written at kyoudai/corpus/harvest.py (reads ~/.local/share/opencode/opencode.db read-only, redacts, writes cases/C-*.json + index.jsonl; oracle_kind tool_sequence_superset).\n\nYour deliverables:\n1. Write `corpus/run.py`: offline fake-mode eval runner (default): for each case, extract tool sequence expectation and score a *recorded/simulated* run — since no recorded runs exist yet, fake mode validates case format integrity (parseable prompt, non-empty expect.tool_sequence, redaction counters present) and reports format pass rate. Live mode (`--real --limit N`): optionally runs TagflowPilot via harnessd Kernel on demo workspace for first N cases, scores tool-name subset match, records results honestly (live failures are data, not blockers). Never call network in default mode.\n2. Run harvest.py (timebox ~5 min; DB is 670MB read-only URI, paged queries already written). Fix harvester bugs only within corpus/.\n3. Run fake-mode eval; write corpus/results-H5.json with counts (harvested, format-pass, redaction totals).\n4. Write corpus/README.md stating limitations honestly (no workspace reconstruction, oracle = tool-sequence superset, live mode caps).\n5. Report back: case count, format pass rate, any blockers with exact errors. Do not fabricate numbers — quote actual command outputs."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "Default Project",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "read",
+   "glob"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

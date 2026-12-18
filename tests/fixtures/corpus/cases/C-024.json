@@ -1,0 +1,32 @@
+{
+ "case_id": "C-024",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbf8783e5ffeIfslGJYW5IHiFE",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "Build a tiny Python CLI (single module, stdlib only) called logstats.py that reads a JSON-lines log file and prints: tot",
+ "prompt": "Build a tiny Python CLI (single module, stdlib only) called logstats.py that reads a JSON-lines log file and prints: total lines, count by \"level\", and the top-3 messages by frequency. Then create a sample log file, run the CLI against it, and show the output. Keep it under 80 lines total. Do not ask questions - just build it.",
+ "history": [
+  {
+   "role": "user",
+   "content": "Build a tiny Python CLI (single module, stdlib only) called logstats.py that reads a JSON-lines log file and prints: total lines, count by \"level\", and the top-3 messages by frequency. Then create a sample log file, run the CLI against it, and show the output. Keep it under 80 lines total. Do not ask questions - just build it."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "aff-test-105236",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "write",
+   "write",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

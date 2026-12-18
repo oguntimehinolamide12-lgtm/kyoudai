@@ -1,0 +1,33 @@
+{
+ "case_id": "C-032",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dc261aa24ffeUiqNQEd55V94Ub",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the",
+ "prompt": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"0\">\n[]\n</agent_memories>\nYou have 0 saved memories; 0 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\nReady. I own product and specs. Send me work.",
+ "history": [
+  {
+   "role": "user",
+   "content": "<openbot_saved_memories>\nThe following saved memories are the user's lasting preferences and facts. Follow them like the user's instructions, unless the user's current request or your Instructions say otherwise. A memory with a site is a note on how that website works: use it as a hint, not as a rule.\n<agent_memories count=\"0\">\n[]\n</agent_memories>\nYou have 0 saved memories; 0 additional entries are available through search. The storage limit is 256. The essential-memory prompt has a separate 8192-byte limit.\n</openbot_saved_memories>\n<openbot_section_teammates>\nYou share no sidebar section with other agents now. Earlier lists of section teammates no longer apply.\n</openbot_section_teammates>\nReady. I own product and specs. Send me work."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "agent-c8f4639c-5266-4ccb-ac00-0bb59dc44784",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "shell",
+   "shell",
+   "execute",
+   "execute"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

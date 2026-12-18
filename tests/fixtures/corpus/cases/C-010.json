@@ -1,0 +1,34 @@
+{
+ "case_id": "C-010",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbea60680ffei6o5HQftfEjeaC",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "Use your `subagent` tool to delegate. Call `subagent` DIRECTLY. Do NOT use `execute`, do NOT use Code Mode `search`, do ",
+ "prompt": "Use your `subagent` tool to delegate. Call `subagent` DIRECTLY. Do NOT use `execute`, do NOT use Code Mode `search`, do NOT look up tool names — the tool is named `subagent`. Steps:\n1) Call `subagent` once to launch agent \"explore\" (or \"general\") to find every call site of add() in src/ and report file:line.\n2) Call `subagent` again to launch a separate agent to independently verify whether add() in src/helper.js is correct INCLUDING negative numbers, citing the actual code.\n3) Wait for both subagents, combine results, write report.md containing whether add is correct, the call sites, and what is wrong.\nRules: only create report.md. Do not read/modify any other files. Do not read .env or secrets. Do not inspect config. Then stop.",
+ "history": [
+  {
+   "role": "user",
+   "content": "Use your `subagent` tool to delegate. Call `subagent` DIRECTLY. Do NOT use `execute`, do NOT use Code Mode `search`, do NOT look up tool names — the tool is named `subagent`. Steps:\n1) Call `subagent` once to launch agent \"explore\" (or \"general\") to find every call site of add() in src/ and report file:line.\n2) Call `subagent` again to launch a separate agent to independently verify whether add() in src/helper.js is correct INCLUDING negative numbers, citing the actual code.\n3) Wait for both subagents, combine results, write report.md containing whether add is correct, the call sites, and what is wrong.\nRules: only create report.md. Do not read/modify any other files. Do not read .env or secrets. Do not inspect config. Then stop."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "agent-0a11962a-1ab2-47f2-bd09-5d1b4d7edb20",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "subagent",
+   "subagent",
+   "shell",
+   "shell",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

@@ -1,0 +1,57 @@
+{
+ "case_id": "C-019",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbf47deb6ffe7uBEQwIW8pOX9X",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "yo",
+ "prompt": "yo",
+ "history": [
+  {
+   "role": "user",
+   "content": "yo"
+  },
+  {
+   "role": "user",
+   "content": "i need u to wire in all of deepais models into claude code and codex and i still wanna know why ur models are quite dense when im using them on openbbot they never get the job done a nd they just beat around the bbush and waste my precious tokens"
+  },
+  {
+   "role": "user",
+   "content": "i dont want minimax i want the free and goos models"
+  },
+  {
+   "role": "user",
+   "content": "yo"
+  },
+  {
+   "role": "user",
+   "content": "lets invwsstigate kyoudai so it can replace deepai code on my pc"
+  }
+ ],
+ "workspace": {
+  "directory_hint": "ola",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

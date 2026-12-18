@@ -1,0 +1,61 @@
+{
+ "case_id": "C-002",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbb125a08ffehklfZ14zaMWkcY",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "yo",
+ "prompt": "yo",
+ "history": [
+  {
+   "role": "user",
+   "content": "yo"
+  },
+  {
+   "role": "user",
+   "content": "how many kyoudai on this pc"
+  },
+  {
+   "role": "user",
+   "content": "make sure one copy of the latest edition stays safe okie"
+  },
+  {
+   "role": "user",
+   "content": "u know what just delete everything i have a backup on my drive"
+  },
+  {
+   "role": "user",
+   "content": "now check the flash drive connected to this pc"
+  },
+  {
+   "role": "user",
+   "content": "pull it pls and unpack lets get to work"
+  }
+ ],
+ "workspace": {
+  "directory_hint": "Default Project",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell",
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

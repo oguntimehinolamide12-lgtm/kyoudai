@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kyoudai"
+version = "0.1.0"
+description = "Kyoudai — a self-improving local AI agent harness: governed self-updates, graph-memory brain (Ichi), hash-chained ledger, own browser."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["harnessd*"]

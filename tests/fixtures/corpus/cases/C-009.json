@@ -1,0 +1,32 @@
+{
+ "case_id": "C-009",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbea1b2dcffenNHU9gf3Jf6tFv",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "You are a subagent spawned by another session.\nExplore the codebase at /tmp/opencode/run2-dahl. Your task: find EVERY ca",
+ "prompt": "You are a subagent spawned by another session.\nExplore the codebase at /tmp/opencode/run2-dahl. Your task: find EVERY call site of a function named add() within the src/ directory (and any files under src/, however deep). \n\nSearch for all references to \"add(\" across files in src/ (and also note where add() is defined). For each call site, report the exact file path and line number, and a one-line snippet of the code at that call site showing how add() is invoked.\n\nDistinguish:\n- Where add() is DEFINED (likely src/helper.js)\n- Every place add() is CALLED (imported and invoked), with file:line\n\nBe thorough — search for patterns like \"add(\" , \"import ... add\", \"require(...add\", \".add(\", etc. Report a clean list of file:line for each call site. Use medium thoroughness. Do not read any files outside src/ unless required to understand imports, and do NOT read or report any .env files or secrets or config files. Just report the call sites.",
+ "history": [
+  {
+   "role": "user",
+   "content": "You are a subagent spawned by another session.\nExplore the codebase at /tmp/opencode/run2-dahl. Your task: find EVERY call site of a function named add() within the src/ directory (and any files under src/, however deep). \n\nSearch for all references to \"add(\" across files in src/ (and also note where add() is defined). For each call site, report the exact file path and line number, and a one-line snippet of the code at that call site showing how add() is invoked.\n\nDistinguish:\n- Where add() is DEFINED (likely src/helper.js)\n- Every place add() is CALLED (imported and invoked), with file:line\n\nBe thorough — search for patterns like \"add(\" , \"import ... add\", \"require(...add\", \".add(\", etc. Report a clean list of file:line for each call site. Use medium thoroughness. Do not read any files outside src/ unless required to understand imports, and do NOT read or report any .env files or secrets or config files. Just report the call sites."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "run2-dahl",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "glob",
+   "grep",
+   "grep"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}

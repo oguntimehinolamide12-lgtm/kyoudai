@@ -1,0 +1,30 @@
+{
+ "case_id": "C-017",
+ "source": {
+  "db": "opencode.db",
+  "session_id": "ses_dbeae9ff0ffeOXLKoyhu1ApsQY",
+  "redactions": {
+   "secrets": 0
+  }
+ },
+ "title": "Create a file named result.txt containing exactly the word DONE. Do not read or modify any other files. Do not inspect a",
+ "prompt": "Create a file named result.txt containing exactly the word DONE. Do not read or modify any other files. Do not inspect any configuration. Then stop.",
+ "history": [
+  {
+   "role": "user",
+   "content": "Create a file named result.txt containing exactly the word DONE. Do not read or modify any other files. Do not inspect any configuration. Then stop."
+  }
+ ],
+ "workspace": {
+  "directory_hint": "scratch-glm",
+  "files": {}
+ },
+ "expect": {
+  "tool_sequence": [
+   "shell"
+  ],
+  "max_steps": 25
+ },
+ "oracle_kind": "tool_sequence_superset",
+ "confidence": "medium"
+}
