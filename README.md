@@ -60,6 +60,10 @@ config.toml frozen per-task config (hash-bound at startup)
 
 Runtime state lives in `data/` (SQLite WAL, vault, CAS blobs, `api.token`, db keys) — **gitignored, never commit it**. The vault encrypts secrets at rest when `KYOUDAI_VAULT_PASSPHRASE` is set (or via the desktop keyring); Ichi secret-redacts on write. Treat your local `data/` directory as sensitive: if it was ever shared, rotate `api.token` and the db key.
 
+## Components & manuals
+
+Major parts also live as standalone repos, each with its own manifest and manual: [Ichi](https://github.com/oguntimehinolamide12-lgtm/ichi) (graph-memory brain, MCP server — [manual](https://github.com/oguntimehinolamide12-lgtm/ichi/blob/master/MANUAL.md)), [Kyoudai Browser](https://github.com/oguntimehinolamide12-lgtm/kyoudai-browser) (agent-first browser + MCP server — [manual](https://github.com/oguntimehinolamide12-lgtm/kyoudai-browser/blob/master/MANUAL.md)), [Vault](https://github.com/oguntimehinolamide12-lgtm/kyoudai-vault), [CAS](https://github.com/oguntimehinolamide12-lgtm/kyoudai-cas), [Ledger](https://github.com/oguntimehinolamide12-lgtm/kyoudai-ledger). Self-update stays bundled with this harness by design. In Photon, Ichi and the Browser also ship as apps (`apps/ichi`, `apps/kybrowser` in the [photon](https://github.com/oguntimehinolamide12-lgtm/photon) repo).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
